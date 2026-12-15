@@ -1606,6 +1606,29 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media(max-width:480px){.header-bar{padding-left:.75rem;padding-right:.75rem}}
 @media(prefers-reduced-motion:reduce){html .sidebar{transition:none}}
 </style>
+<style id="acc-link-css">
+/* ── Relasi proyek ⇄ akun ── */
+.acc-count{margin-left:8px;font-size:11px;font-weight:700;color:var(--accent1);background:color-mix(in srgb,var(--accent1) 14%,transparent);padding:2px 9px;border-radius:99px;letter-spacing:0;text-transform:none}
+.acc-list{display:flex;flex-direction:column;gap:2px;max-height:176px;overflow-y:auto;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:6px;overscroll-behavior:contain}
+.form-row .acc-row{display:flex;flex-direction:row;align-items:center;gap:10px;padding:7px 8px;margin:0;border-radius:8px;cursor:pointer;transition:background .15s;text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--text)}
+.form-row .acc-row:hover{background:var(--bg4)}
+.form-row .acc-row input{accent-color:var(--accent1);width:15px;height:15px;padding:0;margin:0;flex:none;background:none;border:none;box-shadow:none}
+.form-row .acc-count{text-transform:none;letter-spacing:0}
+.acc-av{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.acc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.acc-nm{font-size:13px;font-weight:500;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-gr{font-size:11px;color:var(--text3);flex:none}
+.acc-tools{display:flex;gap:6px;margin-bottom:6px}
+.acc-tools button{font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit}
+.acc-tools button:hover{border-color:var(--accent1);color:var(--text)}
+.acc-empty{font-size:13px;color:var(--text3);padding:10px;line-height:1.5}
+.acc-hint{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5}
+#f-acc-note .acc-legacy{font-size:12px;color:var(--glow-amber);background:color-mix(in srgb,var(--glow-amber) 10%,transparent);border-radius:8px;padding:6px 10px;margin-bottom:6px;line-height:1.5}
+.acc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acc-chip{font-size:12px;padding:4px 10px;border-radius:99px;cursor:pointer;color:var(--text);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font-family:inherit;transition:transform .15s,border-color .15s}
+.acc-chip:hover{border-color:var(--c);transform:translateY(-1px)}
+</style>
+
 </head>
 <body>
 
@@ -1615,7 +1638,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   <div class="login-wrap">
     <div class="login-hero">
       <div class="login-logo">⬡</div>
-      <div class="login-title">WEB3</div>
+      <div class="login-title">WEB 3</div>
       <p class="login-tagline">Semua proyek airdrop, akun, dan deadline kamu di satu tempat.</p>
       <ul class="login-points">
         <li>Pantau progres task tiap proyek</li>
@@ -1680,7 +1703,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <div class="sidebar-hdr">
       <div class="logo">
         <div class="logo-gem">⬡</div>
-        <span class="logo-text">WEB 3</span>
+        <span class="logo-text">WEB 3 Tracker</span>
       </div>
       <button class="ic-toggle" id="ic-toggle" type="button" aria-label="Buka/tutup menu" aria-expanded="false" title="Buka menu" onclick="toggleMobileSidebar()">
         <svg class="i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -2308,6 +2331,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     </div>
     <div class="sep">Proyek yang Diikuti</div>
     <div class="form-row"><label>Pilih Proyek (bisa lebih dari satu)</label>
+      <div class="acc-hint" style="margin:-2px 0 6px">Pilihan ini otomatis menghitung "Jumlah Akun" di Data Proyek.</div>
       <div id="af-projects-list" style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px"></div>
     </div>
     <div class="sep">Catatan</div>
@@ -2376,7 +2400,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
       <div class="form-row"><label>Total Task</label><input id="f-total" type="number" min="1" placeholder="10"></div>
       <div class="form-row"><label>Est. Reward (USD)</label><input id="f-reward" placeholder="500 / TBA"></div>
     </div>
-    <div class="form-row"><label>Jumlah Akun Ikut Airdrop</label><input id="f-accounts" type="number" min="0" placeholder="cth: 3 (berapa akun yang kamu pakai)"></div>
+    <div class="form-row">
+      <label>Akun Ikut Airdrop <span class="acc-count" id="f-acc-count">0 akun</span></label>
+      <div id="f-acc-note"></div>
+      <div class="acc-tools" id="f-acc-tools"><button type="button" onclick="accPickAll(true)">Pilih semua</button><button type="button" onclick="accPickAll(false)">Kosongkan</button></div>
+      <div id="f-acc-list" class="acc-list"></div>
+      <div class="acc-hint">Jumlah akun dihitung otomatis dari akun yang dipilih, dan terhubung dengan "Pilih Proyek" di menu Akun.</div>
+      <input id="f-accounts" type="hidden">
+    </div>
     <div class="sep">Jadwal & Link</div>
     <div class="fg2">
       <div class="form-row"><label>Tanggal Input / Mulai</label><input id="f-created" type="date"></div>
@@ -2994,7 +3025,7 @@ function renderTable(){
       </td>
       <td><span class="${dl.cls}">${dl.label}</span></td>
       <td>${rewardHtml}</td>
-      <td><span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--glow-amber)">${p.accounts>0?'👤 '+p.accounts:'<span style="color:var(--text3)">—</span>'}</span></td>
+      <td><span title="${accEsc(akunOfProject(p.id).map(a=>a.name).join(', '))}" style="font-family:'DM Mono',monospace;font-size:13px;color:var(--glow-amber)">${p.accounts>0?'👤 '+p.accounts:'<span style="color:var(--text3)">—</span>'}</span></td>
       <td>${pbadge(p.priority)}</td>
       <td><div class="act-btns" onclick="event.stopPropagation()">
         <button class="act-icon" onclick="openEditModal(${p.id})">Edit</button>
@@ -3041,6 +3072,7 @@ function renderDetail(){
     <div class="detail-field"><div class="detail-field-label">Funding</div><div class="detail-field-val" style="font-size:13px">${p.funding||'—'}</div></div>
     <div class="detail-field"><div class="detail-field-label">Deadline</div><div class="detail-field-val"><span class="${dl.cls}">${dl.label}</span></div></div>
     <div class="detail-field"><div class="detail-field-label">Jumlah Akun</div><div class="detail-field-val mono" style="color:var(--glow-amber)">${p.accounts>0?'👤 '+p.accounts+' akun':'—'}</div></div>
+    ${(()=>{const L=akunOfProject(p.id);return L.length?`<div class="detail-field" style="grid-column:1/-1"><div class="detail-field-label">Akun yang Ikut</div><div class="acc-chips">${L.map(a=>`<button type="button" class="acc-chip" style="--c:${accEsc(akunColor(a))}" onclick="openAkunDetail(${a.id})">${accEsc(a.emoji||'👤')} ${accEsc(a.name)}</button>`).join('')}</div></div>`:''})()}
     <div class="detail-field"><div class="detail-field-label">Website</div><div class="detail-field-val">${p.link?`<a href="${p.link}" target="_blank">${p.link.replace('https://','')}</a>`:'—'}</div></div>
   `;
 
@@ -3313,6 +3345,7 @@ function openAddModal(){
   document.getElementById('f-type').value='Mainnet';
   document.getElementById('f-status').value='Active';
   document.getElementById('f-priority').value='Medium';
+  renderProjectAkunPicker(null);
   document.getElementById('modal').classList.add('open');
 }
 
@@ -3337,6 +3370,7 @@ function openEditModal(id){
   document.getElementById('f-funding').value=p.funding||'';
   document.getElementById('f-notes').value=p.notes||'';
   document.getElementById('f-accounts').value=p.accounts||'';
+  renderProjectAkunPicker(p);
   document.getElementById('modal').classList.add('open');
 }
 
@@ -3350,6 +3384,11 @@ function saveProject(){
   const name=document.getElementById('f-name').value.trim();
   if(!name){alert('Nama proyek harus diisi!');return}
   const existing=editId?projects.find(x=>x.id===editId):{};
+  const accSel=[...document.querySelectorAll('#f-acc-list input:checked')].map(c=>parseInt(c.value));
+  let accVal, accLinked;
+  if(accSel.length>0){ accVal=accSel.length; accLinked=true; }
+  else if(existing&&existing.accLinked){ accVal=0; accLinked=true; }
+  else { accVal=parseInt(document.getElementById('f-accounts').value)||0; accLinked=false; }
   const obj={
     id:editId||Date.now(),
     name,
@@ -3367,7 +3406,8 @@ function saveProject(){
     token:document.getElementById('f-token').value,
     funding:document.getElementById('f-funding').value,
     notes:document.getElementById('f-notes').value,
-    accounts:parseInt(document.getElementById('f-accounts').value)||0,
+    accounts:accVal,
+    accLinked:accLinked,
     tasks:existing.tasks||[],
     wallets:existing.wallets||[],
     logs:existing.logs||[],
@@ -3375,6 +3415,16 @@ function saveProject(){
   };
   if(editId) projects=projects.map(p=>p.id===editId?obj:p);
   else projects.push(obj);
+  if(akunList.length){
+    akunList.forEach(a=>{
+      const has=(a.projectIds||[]).includes(obj.id), want=accSel.includes(a.id);
+      if(want&&!has) a.projectIds=[...(a.projectIds||[]),obj.id];
+      else if(!want&&has) a.projectIds=a.projectIds.filter(x=>x!==obj.id);
+    });
+    saveAkunData();
+    try{ renderAkunGrid(); }catch(e){}
+  }
+  syncAccountCounts();
   save(); closeModal(); renderTable();
   if(activeDetailId===editId){activeDetailId=obj.id;renderDetail();}
   toast(editId?'Proyek diperbarui ✓':'Proyek ditambahkan ✓','success');
@@ -3383,6 +3433,9 @@ function saveProject(){
 function delProject(id){
   if(confirm('Hapus proyek ini?')){
     projects=projects.filter(p=>p.id!==id);
+    let touched=false;
+    akunList.forEach(a=>{ if((a.projectIds||[]).includes(id)){ a.projectIds=a.projectIds.filter(x=>x!==id); touched=true; } });
+    if(touched){ saveAkunData(); try{ renderAkunGrid(); }catch(e){} }
     save(); renderTable();
     if(activeDetailId===id) closeDetail();
     toast('Proyek dihapus');
@@ -3426,6 +3479,7 @@ function importJSON(input){
       if(confirm(`Import ${data.length} proyek? Akan digabung dengan data yang ada.`)){
         const ids=new Set(projects.map(p=>p.id));
         projects=[...projects,...data.filter(p=>!ids.has(p.id))];
+        syncAccountCounts();
         save(); renderTable(); toast(`${data.length} proyek diimport ✓`,'success');
       }
     }catch{alert('File tidak valid.');}
@@ -3480,7 +3534,8 @@ function importAkunJSON(input){
       const msg=`Import ${valid.length} akun?\n• ${newItems.length} akun baru akan ditambahkan${dupCount?'\n• '+dupCount+' akun duplikat akan dilewati':''}`;
       if(confirm(msg)){
         akunList=[...akunList,...newItems];
-        saveAkunData(); renderAkunGrid();
+        syncAccountCounts();
+        saveAkunData(); renderAkunGrid(); refreshAfterLink();
         toast(`${newItems.length} akun berhasil diimport ✓`,'success');
       }
     }catch(err){alert('File tidak valid: '+err.message);}
@@ -3686,6 +3741,47 @@ function saveAkunData(){
   const n=new Date();
   document.getElementById('saved-txt').textContent='auto-saved '+n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 }
+
+// ── RELASI PROYEK ⇄ AKUN ──
+// Sumber data: akun.projectIds ("Pilih Proyek" di data akun). "Jumlah Akun" di proyek dihitung dari situ.
+// accLinked = proyek sudah dikelola lewat relasi; proyek lama yang masih angka manual dibiarkan sampai ada akun yang dipilih.
+const accEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function akunOfProject(pid){ return akunList.filter(a=>(a.projectIds||[]).includes(pid)); }
+function syncAccountCounts(){
+  let changed=false;
+  projects.forEach(p=>{
+    const n=akunOfProject(p.id).length;
+    if(n>0){ if(p.accounts!==n||!p.accLinked){ p.accounts=n; p.accLinked=true; changed=true; } }
+    else if(p.accLinked&&p.accounts!==0){ p.accounts=0; changed=true; }
+  });
+  if(changed) save();
+  return changed;
+}
+function refreshAfterLink(){
+  try{ renderTable(); renderStats(); }catch(e){}
+  try{ if(activeDetailId) renderDetail(); }catch(e){}
+}
+function updateAccCount(){
+  const el=document.getElementById('f-acc-count'); if(!el) return;
+  el.textContent=document.querySelectorAll('#f-acc-list input:checked').length+' akun';
+}
+function accPickAll(on){ document.querySelectorAll('#f-acc-list input').forEach(c=>{c.checked=on;}); updateAccCount(); }
+function renderProjectAkunPicker(p){
+  const box=document.getElementById('f-acc-list'); if(!box) return;
+  const tools=document.getElementById('f-acc-tools'), note=document.getElementById('f-acc-note');
+  const pid=p?p.id:null;
+  if(!akunList.length){
+    box.innerHTML='<div class="acc-empty">Belum ada akun. Tambah akun di menu <b>Akun</b>, lalu pilih akun tersebut di sini.</div>';
+    tools.style.display='none'; note.innerHTML=''; updateAccCount(); return;
+  }
+  tools.style.display='';
+  const sel=new Set(pid==null?[]:akunOfProject(pid).map(a=>a.id));
+  box.innerHTML=akunList.map(a=>`<label class="acc-row"><input type="checkbox" value="${a.id}" ${sel.has(a.id)?'checked':''} onchange="updateAccCount()"><span class="acc-av" style="--c:${accEsc(akunColor(a))}">${a.photo?`<img src="${accEsc(a.photo)}" alt="">`:accEsc(a.emoji||'👤')}</span><span class="acc-nm">${accEsc(a.name)}</span>${a.group?`<span class="acc-gr">${accEsc(a.group)}</span>`:''}</label>`).join('');
+  const legacy=p&&p.accounts>0&&!p.accLinked&&!sel.size;
+  note.innerHTML=legacy?`<div class="acc-legacy">Sebelumnya diisi manual: ${p.accounts} akun. Pilih akun di bawah agar terhubung otomatis.</div>`:'';
+  updateAccCount();
+}
+syncAccountCounts();
 
 // ── GRUP / KATEGORI AKUN ──
 let akunGroupFilter = -1; // -1 = Semua, -2 = Tanpa Grup, >=0 = index di akunGroups()
@@ -4091,7 +4187,8 @@ function saveAkun(){
   };
   if(editAkunId) akunList = akunList.map(a=>a.id===editAkunId?obj:a);
   else akunList.push(obj);
-  saveAkunData(); closeAkunModal(); renderAkunGrid();
+  syncAccountCounts();
+  saveAkunData(); closeAkunModal(); renderAkunGrid(); refreshAfterLink();
   if(activeAkunId===editAkunId){activeAkunId=obj.id; renderAkunDetail();}
   toast(editAkunId?'Akun diperbarui ✓':'Akun ditambahkan ✓','success');
 }
@@ -4099,7 +4196,8 @@ function saveAkun(){
 function delAkun(id){
   if(confirm('Hapus akun ini?')){
     akunList = akunList.filter(a=>a.id!==id);
-    saveAkunData(); renderAkunGrid();
+    syncAccountCounts();
+    saveAkunData(); renderAkunGrid(); refreshAfterLink();
     if(activeAkunId===id) closeAkunDetail();
     toast('Akun dihapus');
   }
