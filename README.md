@@ -9,6 +9,7 @@ Aplikasi web **satu file HTML** untuk memantau proyek airdrop Web3: progres task
 ## 📑 Daftar Isi
 
 - [Fitur](#-fitur)
+- [Relasi Proyek ⇄ Akun](#-relasi-proyek--akun)
 - [Cara Menjalankan](#-cara-menjalankan)
 - [Pengaturan Awal](#-pengaturan-awal)
 - [Menyimpan & Backup Data](#-menyimpan--backup-data)
@@ -36,15 +37,21 @@ Aplikasi web **satu file HTML** untuk memantau proyek airdrop Web3: progres task
 - **Logo / gambar proyek** (otomatis dikecilkan; tanpa logo dipakai huruf awal nama)
 - **Chain / network custom**: tambah sendiri chain baru yang belum ada di daftar
 - Progres task (selesai / total), estimasi reward, prioritas, token, deadline, tanggal input, link, dan catatan
-- Detail proyek: daftar task, wallet terdaftar, akun yang ikut, log aktivitas, dan hasil airdrop per akun
+- **Pilih akun yang ikut airdrop** langsung di form proyek (kotak centang, ada tombol *Pilih semua* dan *Kosongkan*). **Jumlah akun dihitung otomatis** dan terhubung dua arah dengan data akun (lihat [Relasi Proyek ⇄ Akun](#-relasi-proyek--akun))
+- Detail proyek: daftar task, wallet terdaftar, **akun yang ikut** (klik nama akun untuk membukanya), log aktivitas, dan hasil airdrop per akun
 
 ### 👤 Manajemen Akun
 - Satu akun = satu identitas yang dipakai untuk ikut airdrop
 - **Foto profil / emoji** dan warna untuk tiap akun
 - **Kategori / grup akun** (misalnya Farming, Testnet, Burner) lengkap dengan filter dan pengelompokan
 - Simpan banyak **wallet** (alamat + label) dan **akun sosial** (Email, X/Twitter, Telegram, Discord, Medium, Reddit, GitHub, LinkedIn, YouTube, TikTok, Instagram, lainnya)
-- Pilih proyek apa saja yang diikuti tiap akun
+- Pilih proyek apa saja yang diikuti tiap akun. Pilihan ini otomatis tercermin di data proyek, dan sebaliknya
 - Kartu akun berwarna mengikuti warna akunnya
+
+### 🔗 Proyek & Akun Saling Terhubung
+- Hubungan antara proyek dan akun **tersinkron otomatis di dua arah**, tanpa perlu menghitung manual
+- Kolom **Akun** di tabel proyek menampilkan jumlah akun; arahkan kursor untuk melihat nama-namanya
+- Menghapus proyek otomatis melepasnya dari semua akun, dan menghapus akun otomatis mengurangi jumlah akun di proyek terkait
 
 ### 💰 Hasil Airdrop & Vesting
 - Catat hasil airdrop **per akun per proyek**: jumlah token, ticker, harga per token, total USD, status, tanggal, catatan
@@ -127,21 +134,40 @@ w3tracker_backup*.json
 - Password bawaan: **`w3tracker`**
 - Setelah masuk, segera ganti lewat tombol **🔑 Password** di bagian bawah sidebar.
 
-### 2. Tambah proyek pertama
+### 2. Tambah akun
+1. Buka menu **Akun → + Tambah Akun**.
+2. Isi nama, foto atau emoji, dan **kategori / grup**.
+3. Di halaman detail akun, tambahkan wallet dan akun sosial.
+
+> Disarankan menambah akun **lebih dulu**, supaya bisa langsung dipilih saat membuat proyek.
+
+### 3. Tambah proyek pertama
 1. Klik **+ Tambah Proyek**.
 2. Isi nama, chain (atau pilih **➕ Tambah chain baru…**), tipe, status, prioritas, jumlah task, deadline, dan link.
-3. Upload logo jika perlu, lalu **Simpan**.
-
-### 3. Tambah akun
-1. Buka menu **Akun → + Tambah Akun**.
-2. Isi nama, foto atau emoji, **kategori / grup**, dan proyek yang diikuti.
-3. Di halaman detail akun, tambahkan wallet dan akun sosial.
+3. Pada **Akun Ikut Airdrop**, centang akun yang kamu pakai. Jumlah akun terisi otomatis.
+4. Upload logo jika perlu, lalu **Simpan**.
 
 ### 4. Catat hasil airdrop & vesting
 1. Buka detail akun, lalu bagian **💰 Hasil Airdrop**.
 2. Klik **+ Catat** pada proyek yang bersangkutan.
 3. Isi jumlah token dan harga. Jika token terkunci, isi bagian **Jadwal Vesting** (otomatis atau manual).
 4. Setelah token benar-benar diambil, klik **Tandai Claimed** pada termin tersebut.
+
+---
+
+## 🔗 Relasi Proyek ⇄ Akun
+
+Dua arah, satu sumber data:
+
+| Kamu melakukan | Hasilnya |
+|---|---|
+| Mencentang akun di form **Proyek** | Proyek itu otomatis masuk ke daftar **Proyek yang Diikuti** milik akun tersebut |
+| Memilih proyek di **Edit Akun** | Jumlah akun di proyek tersebut ikut bertambah |
+| Mengosongkan semua centang | Jumlah akun proyek menjadi 0 |
+| Menghapus proyek | Proyek dilepas dari semua akun |
+| Menghapus akun | Jumlah akun di proyek terkait diperbarui |
+
+**Proyek lama yang jumlah akunnya diisi manual** tidak diubah. Form edit menampilkan catatan "Sebelumnya diisi manual". Begitu kamu memilih akun, jumlahnya berpindah menjadi otomatis.
 
 ---
 
@@ -271,6 +297,9 @@ Data tersimpan per browser dan per alamat. Gunakan **Download Backup** lalu **Re
 
 **Menu tidak muncul di HP**
 Pastikan memakai versi terbaru dari file. Menu tampil sebagai kolom ikon di kiri. Jika masih bermasalah, muat ulang halaman dan hindari membuka file langsung dari pratinjau file manager.
+
+**Jumlah akun di proyek tidak sesuai**
+Jumlah akun dihitung dari akun yang memilih proyek tersebut. Proyek lama yang diisi angka manual tetap memakai angka itu sampai kamu memilih akun di form proyek. Buka **Edit Proyek**, lalu centang akun yang ikut.
 
 **Auto-save minta izin lagi setiap dibuka**
 Perilaku normal Chrome. Klik **Hubungkan Ulang** sekali.
