@@ -1549,6 +1549,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 [data-theme="cyberpunk"] .stat.sc{box-shadow:0 0 24px -8px var(--c),inset 0 0 22px -12px var(--c)}
 [data-theme="cyberpunk"] .stat.sc .stat-val{text-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
 </style>
+<style id="point-css">
+/* ════ MENU POINT ════ */
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.pt-card{position:relative;background:var(--bg2);border:1px solid var(--c);border-top:4px solid var(--c);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .2s,box-shadow .2s}
+.pt-card{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 15%,var(--bg2)),var(--bg2) 72%);border-color:color-mix(in srgb,var(--c) 42%,transparent);border-top-color:var(--c)}
+.pt-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px var(--c)}
+.pt-hdr{display:flex;align-items:center;gap:12px}
+.pt-hname{flex:1;min-width:0;cursor:pointer}
+.pt-name{font-weight:700;font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-meta{font-size:12px;color:var(--text3);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.pt-total{text-align:right;flex:none}
+.pt-total span{display:block;font-size:10px;letter-spacing:.1em;color:var(--text3);font-weight:700}
+.pt-total b{font-family:var(--font-mono);font-size:20px;color:var(--c)}
+.pt-rows{display:flex;flex-direction:column;gap:6px}
+.pt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--c) 8%,var(--bg3));border:1px solid var(--border);border-radius:var(--radius);padding:9px 11px}
+.pt-type{flex:1;min-width:90px;font-size:13px;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.pt-amt{font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--text)}
+.pt-sub{width:100%;font-size:11px;color:var(--text3);overflow-wrap:anywhere}
+.pt-sub:empty{display:none}
+.pt-delta{font-size:11px;font-family:var(--font-mono);padding:1px 8px;border-radius:99px;font-weight:700}
+.pt-delta.up{color:var(--k-green);background:color-mix(in srgb,var(--k-green) 15%,transparent)}
+.pt-delta.down{color:var(--k-red);background:color-mix(in srgb,var(--k-red) 15%,transparent)}
+.pt-card .btn{align-self:flex-start}
+[data-theme="brutal"] .pt-card{background:#fff;border:2px solid #0F0F0F;border-top:8px solid var(--c);border-radius:0;box-shadow:5px 5px 0 #0F0F0F}
+[data-theme="brutal"] .pt-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #0F0F0F}
+[data-theme="brutal"] .pt-row{background:#F5F3ED;border:2px solid #0F0F0F;border-radius:0}
+[data-theme="brutal"] .pt-total b{color:#0F0F0F}
+/* ── Point per akun ── */
+.pt-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pt-grp{display:flex;flex-direction:column;gap:5px;background:color-mix(in srgb,var(--c) 8%,var(--bg3));border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px}
+.pt-grp>.pt-row{background:none;border:none;padding:0}
+.pt-acc{display:flex;align-items:center;gap:8px;padding:4px 0 4px 6px;border-top:1px dashed var(--border)}
+.pt-acc-nm{flex:1;min-width:0;font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-acc-nm small{color:var(--text3);font-size:11px}
+.pt-acc-amt{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--text)}
+.pt-proj{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--border)}
+.pt-proj:first-child{border-top:none;padding-top:0}
+.pt-proj-hd{display:flex;align-items:center;gap:8px}
+.pt-proj-nm{flex:1;min-width:0;font-weight:700;font-size:13px;color:var(--text);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-proj-tt{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--c)}
+.pt-none{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pt-mode{display:flex;gap:8px;flex-wrap:wrap}
+.pt-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--text2)}
+.pt-bulk span{flex:1;min-width:120px}
+.pt-bulk input{width:110px!important}
+.pt-arow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.pt-arow input{width:130px!important;flex:none}
+.pt-new{color:var(--glow-amber)!important}
+.pt-arow input,.pt-bulk input,#pt-akun-add-wrap select{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;max-width:100%}
+.pt-arow input:focus,.pt-bulk input:focus,#pt-akun-add-wrap select:focus{border-color:var(--accent1);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent1) 18%,transparent)}
+[data-theme="brutal"] .pt-arow input,[data-theme="brutal"] .pt-bulk input,[data-theme="brutal"] #pt-akun-add-wrap select{background:#fff;border:2px solid #0F0F0F;border-radius:0}
+.pt-hint{font-size:11px;color:var(--text3);margin:8px 0 12px;line-height:1.5}
+[data-theme="brutal"] .pt-grp{background:#F5F3ED;border:2px solid #0F0F0F;border-radius:0}
+[data-theme="brutal"] .pt-grp>.pt-row{background:none;border:none}
+[data-theme="brutal"] .pt-proj-tt{color:#0F0F0F}
+</style>
 <style id="icon-menu-css">
 /* ── perbaikan: daftar "Perlu Perhatian" membuat halaman HP melebar ── */
 .an-grid>*{min-width:0}
@@ -1744,6 +1800,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
       <button class="nav-item" id="nav-rekap" onclick="switchTab('rekap')">
         <span class="nav-icon">🗓</span>
         <span class="nav-label">Rekap</span>
+      </button>
+      <button class="nav-item" id="nav-point" onclick="switchTab('point')">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Point</span>
       </button>
       <button class="nav-item" id="nav-explorer" onclick="switchTab('explorer')">
         <span class="nav-icon">🔗</span>
@@ -1965,6 +2025,29 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
         <div id="rk-list"></div>
       </div>
 
+      <!-- POINT PAGE -->
+      <div class="page-section" id="section-point">
+        <div class="pt-tabs">
+          <button class="btn btn-sm" id="pt-tab-proj" onclick="ptSetView('proj')">🏆 Per Proyek</button>
+          <button class="btn btn-sm" id="pt-tab-akun" onclick="ptSetView('akun')">👤 Per Akun</button>
+        </div>
+        <div class="stats" id="pt-stats"></div>
+        <div class="filter-bar">
+          <input type="text" id="pt-srch" placeholder="🔍  Cari proyek / akun..." oninput="ptRender()">
+          <select id="pt-proj-filter" onchange="ptRender()"></select>
+          <select id="pt-akun-filter" onchange="ptRender()"></select>
+          <select id="pt-type-filter" onchange="ptRender()"></select>
+          <select id="pt-sort" onchange="ptRender()">
+            <option value="total">Urut: Point terbanyak</option>
+            <option value="name">Urut: Nama A–Z</option>
+            <option value="recent">Urut: Terbaru diperbarui</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="exportPointCSV()" title="Export semua point ke CSV">⬇ CSV Point</button>
+          <button class="btn btn-primary btn-sm" onclick="openPointModal()">+ Tambah Point</button>
+        </div>
+        <div class="pt-grid" id="pt-list"></div>
+      </div>
+
       <!-- EXPLORER PAGE -->
       <div class="page-section" id="section-explorer">
         <input type="text" id="explorer-srch" placeholder="🔍  Cari jaringan atau explorer..." oninput="filterExplorers()" style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;width:100%;max-width:400px;margin-bottom:1.25rem">
@@ -2117,6 +2200,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
           <button class="btn btn-success-sm btn-sm" onclick="addWallet()">+ Add</button>
         </div>
         <div class="wallet-list" id="wallet-list"></div>
+      </div>
+
+      <!-- Point Proyek -->
+      <div class="detail-section">
+        <div class="detail-section-title">🏆 Point Proyek</div>
+        <div id="dp-points"></div>
       </div>
 
       <!-- Hasil Airdrop per Akun -->
@@ -2286,6 +2375,48 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closeHasilModal()">Batal</button>
       <button class="btn btn-primary" onclick="saveHasil()">Simpan Hasil</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="point-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="pt-modal-title">Tambah Point</h3>
+      <button class="modal-close" onclick="closePointModal()">✕</button>
+    </div>
+    <div class="form-row"><label>Proyek *</label>
+      <select id="pt-proj" onchange="ptOnProjChange()"></select>
+      <div style="font-size:11px;color:var(--text3);margin-top:5px">Daftar diambil dari proyek yang sudah kamu input di menu Proyek.</div>
+    </div>
+    <div class="form-row"><label>Jenis Point *</label>
+      <input id="pt-type" list="pt-type-list" placeholder="cth: XP, Season 1 Points, Loyalty Points" autocomplete="off">
+      <datalist id="pt-type-list"></datalist>
+    </div>
+    <div class="form-row"><label>Dicatat sebagai</label>
+      <div class="pt-mode">
+        <button type="button" class="btn btn-sm" id="pt-mode-akun" onclick="ptModeSet('akun')">👤 Per Akun</button>
+        <button type="button" class="btn btn-sm" id="pt-mode-total" onclick="ptModeSet('total')">🏆 Total Proyek</button>
+      </div>
+    </div>
+    <div id="pt-wrap-total" class="form-row"><label>Jumlah Point *</label><input id="pt-amount" type="number" min="0" step="any" placeholder="cth: 1250"></div>
+    <div id="pt-wrap-akun">
+      <div class="pt-bulk">
+        <span>Jumlah point tiap akun</span>
+        <input id="pt-bulk" type="number" min="0" step="any" placeholder="isi sama">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="ptBulkApply()">Terapkan ke semua</button>
+      </div>
+      <div id="pt-akun-rows"></div>
+      <div id="pt-akun-add-wrap"></div>
+      <div class="pt-hint">Akun diambil dari data akun yang mengikuti proyek ini. Kosongkan angka untuk akun yang tidak punya point.</div>
+    </div>
+    <div class="fg2">
+      <div class="form-row"><label>Tanggal Diperbarui</label><input id="pt-date" type="date"></div>
+      <div class="form-row"><label>Catatan</label><input id="pt-note" placeholder="cth: quest minggu ini"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="closePointModal()">Batal</button>
+      <button class="btn btn-primary" onclick="savePoint()">Simpan</button>
     </div>
   </div>
 </div>
@@ -3082,7 +3213,7 @@ function renderDetail(){
   document.getElementById('dp-pct').textContent=pct+'%';
   document.getElementById('dp-progbar').style.width=pct+'%';
 
-  renderTasks(); renderWallets(); renderLogs(); renderSocials(); renderProjResults();
+  renderTasks(); renderWallets(); renderLogs(); renderSocials(); renderProjResults(); renderProjPoints();
   document.getElementById('dp-notes').textContent=p.notes||'Belum ada catatan.';
 }
 
@@ -3436,6 +3567,7 @@ function delProject(id){
     let touched=false;
     akunList.forEach(a=>{ if((a.projectIds||[]).includes(id)){ a.projectIds=a.projectIds.filter(x=>x!==id); touched=true; } });
     if(touched){ saveAkunData(); try{ renderAkunGrid(); }catch(e){} }
+    { const n0=points.length; points=points.filter(x=>x.projectId!==id); if(points.length!==n0) savePoints(); }
     save(); renderTable();
     if(activeDetailId===id) closeDetail();
     toast('Proyek dihapus');
@@ -3602,7 +3734,7 @@ function switchTab(tab){
   if(sec) sec.classList.add('active');
 
   // Update sidebar nav items
-  ['dashboard','proyek','akun','rekap','explorer','users'].forEach(t => {
+  ['dashboard','proyek','akun','rekap','point','explorer','users'].forEach(t => {
     const el = document.getElementById('nav-'+t);
     if(el) el.classList.toggle('active', t === tab);
   });
@@ -3619,6 +3751,7 @@ function switchTab(tab){
     proyek:    ['Daftar Proyek',     'Pantau semua proyek web3, task, wallet & reward kamu'],
     akun:      ['Manajemen Akun',    'Kelola semua akun yang kamu gunakan untuk ikut airdrop'],
     rekap:     ['Rekap Proyek',      'Lihat daftar proyek per tahun atau per bulan'],
+    point:     ['Point Proyek',      'Catat jenis dan jumlah point dari setiap proyek yang kamu ikuti'],
     explorer:  ['Block Explorer',    'Daftar link explorer dari setiap jaringan blockchain'],
     users:     ['Kelola User',       'Tambah, edit, dan atur hak akses user yang bisa login'],
   };
@@ -3631,6 +3764,7 @@ function switchTab(tab){
   if(tab === 'proyek'){ renderStats(); renderTable(); }
   if(tab === 'akun')     renderAkunGrid();
   if(tab === 'rekap')    rekapInit();
+  if(tab === 'point')    ptRender();
   if(tab === 'explorer' && !explorerLoaded) renderExplorer();
   if(tab === 'users')    renderUserGrid();
 
@@ -3740,6 +3874,269 @@ function saveAkunData(){
   localStorage.setItem('w3_akun', JSON.stringify(akunList));
   const n=new Date();
   document.getElementById('saved-txt').textContent='auto-saved '+n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── POINT PROYEK ──
+// Data: points = [{id, projectId, akunId|null, type, amount, date, note, history:[{date,amount}]}]  (key 'w3_points')
+// akunId = id akun  -> point milik akun itu pada proyek tsb.   akunId = null -> total proyek (tanpa rincian akun)
+// Untuk satu (proyek, jenis point): bila ada rincian per akun, total = jumlah semua akun; bila tidak, total = angka total proyek.
+let points=(()=>{try{const v=JSON.parse(localStorage.getItem('w3_points')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}})();
+points.forEach(x=>{ if(x.akunId===undefined) x.akunId=null; });
+function savePoints(){ localStorage.setItem('w3_points',JSON.stringify(points)); }
+const PT_SUGGEST=['XP','Points','Season 1 Points','Loyalty Points','Quest Points','Referral Points','Staking Points','Rank','Gems'];
+const PT_COLORS=['purple','cyan','green','blue','amber','red'];
+let ptView='proj';
+function ptSetView(v){ ptView=v; ptRender(); }
+const ptNum=v=>{ const n=parseFloat(v); return isNaN(n)?null:n; };
+const ptKey=t=>encodeURIComponent(String(t).toLowerCase()).replace(/'/g,'%27');
+function ptTotal(list){ return list.reduce((n,x)=>n+(+x.amount||0),0); }
+function ptTypes(){ return [...new Set(points.map(x=>x.type).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')); }
+function ptAkun(id){ return akunList.find(a=>a.id===id); }
+function ptDelta(x){ const h=x.history||[]; return h.length<2?null:(+h[h.length-1].amount)-(+h[h.length-2].amount); }
+function ptHistTitle(x){ return escH((x.history||[]).map(h=>fmtDate(h.date)+': '+fmtNum(h.amount)).join('\n')).replace(/\n/g,'&#10;'); }
+function ptChip(x){ const d=ptDelta(x); return (d===null||d===0)?'':`<span class="pt-delta ${d>0?'up':'down'}" title="${ptHistTitle(x)}">${d>0?'▲ +':'▼ '}${fmtNum(d)}</span>`; }
+function ptAvatar(a,size){ const c=akunColor(a); return `<span class="acc-av" style="--c:${c};${size?`width:${size}px;height:${size}px;border-radius:${Math.round(size/3)}px;font-size:${Math.round(size*.5)}px`:''}">${akunAvatarInner(a)}</span>`; }
+
+// kelompok jenis point sebuah proyek: [{type, general, accs:[rec], total, latest}]
+function ptGroups(pid,fa,ft){
+  const m=new Map();
+  points.forEach(x=>{
+    if(x.projectId!==pid) return;
+    if(ft&&x.type!==ft) return;
+    if(fa&&x.akunId!==fa) return;
+    const k=x.type.toLowerCase(); if(!m.has(k)) m.set(k,{type:x.type,general:null,accs:[]});
+    const g=m.get(k); if(x.akunId==null) g.general=x; else if(ptAkun(x.akunId)) g.accs.push(x);
+  });
+  return [...m.values()].filter(g=>g.general||g.accs.length).map(g=>{
+    g.accs.sort((a,b)=>(+b.amount||0)-(+a.amount||0));
+    g.total=g.accs.length?ptTotal(g.accs):(+g.general.amount||0);
+    g.latest=[g.general,...g.accs].filter(Boolean).reduce((mx,x)=>(x.date||'')>mx?(x.date||''):mx,'');
+    return g;
+  }).sort((a,b)=>b.total-a.total);
+}
+function ptProjTotal(pid){ return ptGroups(pid).reduce((n,g)=>n+g.total,0); }
+
+function ptFillFilters(){
+  const ps=document.getElementById('pt-proj-filter'), as=document.getElementById('pt-akun-filter'), ts=document.getElementById('pt-type-filter');
+  const pv=ps.value, av=as.value, tv=ts.value;
+  const withPts=[...new Set(points.map(x=>x.projectId))].map(id=>projects.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'id'));
+  ps.innerHTML='<option value="">Semua Proyek</option>'+withPts.map(p=>`<option value="${p.id}">${escH(p.name)}</option>`).join('');
+  as.innerHTML='<option value="">Semua Akun</option>'+akunList.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(a=>`<option value="${a.id}">${escH(a.name)}</option>`).join('');
+  ts.innerHTML='<option value="">Semua Jenis Point</option>'+ptTypes().map(t=>`<option value="${escH(t)}">${escH(t)}</option>`).join('');
+  ps.value=withPts.some(p=>String(p.id)===pv)?pv:''; as.value=akunList.some(a=>String(a.id)===av)?av:''; ts.value=ptTypes().includes(tv)?tv:'';
+}
+
+function ptRender(){
+  ptFillFilters();
+  document.getElementById('pt-tab-proj').className='btn btn-sm '+(ptView==='proj'?'btn-primary':'btn-ghost');
+  document.getElementById('pt-tab-akun').className='btn btn-sm '+(ptView==='akun'?'btn-primary':'btn-ghost');
+  const q=(document.getElementById('pt-srch').value||'').toLowerCase().trim();
+  const fp=document.getElementById('pt-proj-filter').value, fa=+document.getElementById('pt-akun-filter').value||0;
+  const ft=document.getElementById('pt-type-filter').value, sort=document.getElementById('pt-sort').value;
+
+  // ringkasan (semua data)
+  const projSet=[...new Set(points.map(x=>x.projectId))].filter(id=>projects.some(p=>p.id===id));
+  const akunSet=new Set(points.filter(x=>x.akunId!=null&&ptAkun(x.akunId)).map(x=>x.akunId));
+  const totals={}; projSet.forEach(id=>totals[id]=ptProjTotal(id));
+  const topId=Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0], top=topId?projects.find(p=>p.id===+topId):null;
+  const stat=(n,l,k,sub)=>`<div class="stat sc" style="--c:var(--k-${k})"><div class="stat-glow" style="background:var(--c);opacity:.2"></div><div class="stat-label">${l}</div><div class="stat-val">${n}</div><div class="stat-sub">${sub}</div></div>`;
+  document.getElementById('pt-stats').innerHTML=
+    stat(projSet.length,'Proyek Ber-point','purple','dari '+projects.length+' proyek')+
+    stat(akunSet.size,'Akun Ber-point','cyan','dari '+akunList.length+' akun')+
+    stat(ptTypes().length,'Jenis Point','blue','jenis berbeda dicatat')+
+    stat(fmtNum(projSet.reduce((n,id)=>n+totals[id],0)),'Total Point','green','semua jenis dijumlahkan')+
+    stat(top?escH(top.name):'—','Point Teratas','amber',top?fmtNum(totals[topId])+' point':'belum ada data');
+
+  const box=document.getElementById('pt-list');
+  box.innerHTML = ptView==='proj' ? ptByProject(q,fp,fa,ft,sort) : ptByAkun(q,fp,fa,ft,sort);
+}
+
+function ptByProject(q,fp,fa,ft,sort){
+  const items=[];
+  projects.forEach(p=>{
+    if(fp&&String(p.id)!==fp) return;
+    const gs=ptGroups(p.id,fa,ft); if(!gs.length) return;
+    if(q&&!p.name.toLowerCase().includes(q)&&!gs.some(g=>g.type.toLowerCase().includes(q)||g.accs.some(r=>{const a=ptAkun(r.akunId);return a&&a.name.toLowerCase().includes(q);}))) return;
+    items.push({p,gs,total:gs.reduce((n,g)=>n+g.total,0),latest:gs.reduce((m,g)=>g.latest>m?g.latest:m,'')});
+  });
+  items.sort((a,b)=>sort==='name'?a.p.name.localeCompare(b.p.name,'id'):sort==='recent'?b.latest.localeCompare(a.latest):b.total-a.total);
+  if(!items.length) return `<div class="akun-empty" style="grid-column:1/-1"><div class="empty-icon">🏆</div><p>${points.length?'Tidak ada point yang cocok dengan filter.':'Belum ada point. Klik <b>+ Tambah Point</b>, pilih proyek, lalu isi jenis point dan jumlahnya (per akun atau total proyek).'}</p></div>`;
+  return items.map(({p,gs,total})=>{
+    const color=PT_COLORS[Math.max(0,projects.findIndex(pp=>pp.id===p.id))%PT_COLORS.length];
+    const blocks=gs.map(g=>{
+      const k=ptKey(g.type);
+      const head=`<div class="pt-row"><span class="pt-type">${escH(g.type)}</span><span class="pt-amt">${fmtNum(g.total)}</span>${!g.accs.length&&g.general?ptChip(g.general):''}
+        <button class="act-icon" onclick="openPointModal(${p.id},'${k}')">Edit</button><button class="del-icon" onclick="delPointGroup(${p.id},'${k}')" title="Hapus jenis point ini">✕</button></div>`;
+      const accRows=g.accs.map(r=>{const a=ptAkun(r.akunId);return `<div class="pt-acc">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}</span><span class="pt-acc-amt" title="${ptHistTitle(r)}">${fmtNum(r.amount)}</span>${ptChip(r)}</div>`;}).join('');
+      const rec=[g.general,...g.accs].filter(Boolean), note=(rec.find(r=>r.note)||{}).note||'';
+      const sub=(g.latest?'Diperbarui '+fmtDate(g.latest):'')+(note?(g.latest?' · ':'')+escH(note):'');
+      return `<div class="pt-grp">${head}${accRows}${sub?`<div class="pt-sub">${sub}</div>`:''}</div>`;
+    }).join('');
+    return `<div class="pt-card" style="--c:var(--k-${color})">
+      <div class="pt-hdr">${projLogoHTML(p,40)}
+        <div class="pt-hname" onclick="openDetail(${p.id})" title="Buka detail proyek"><div class="pt-name">${escH(p.name)}</div><div class="pt-meta"><span>${escH(p.chain||'')}</span>${sbadge(p.status)}</div></div>
+        <div class="pt-total"><span>TOTAL</span><b>${fmtNum(total)}</b></div></div>
+      <div class="pt-rows">${blocks}</div>
+      <button class="btn btn-ghost btn-sm" onclick="openPointModal(${p.id})">+ Tambah Jenis Point</button>
+    </div>`;
+  }).join('');
+}
+
+function ptByAkun(q,fp,fa,ft,sort){
+  if(!akunList.length) return `<div class="akun-empty" style="grid-column:1/-1"><div class="empty-icon">👤</div><p>Belum ada akun. Tambah akun di menu <b>Akun</b>, lalu pilih proyek yang diikutinya.</p></div>`;
+  const items=[];
+  akunList.forEach(a=>{
+    if(fa&&a.id!==fa) return;
+    const recs=points.filter(x=>x.akunId===a.id&&projects.some(p=>p.id===x.projectId));
+    const pids=[...new Set([...(a.projectIds||[]),...recs.map(x=>x.projectId)])].filter(id=>projects.some(p=>p.id===id));
+    if(fp&&!pids.includes(+fp)) return;
+    const showPids=pids.filter(id=>!fp||String(id)===fp);
+    const filt=recs.filter(x=>(!fp||String(x.projectId)===fp)&&(!ft||x.type===ft));
+    if(ft&&!filt.length) return;
+    if(q){ const hit=a.name.toLowerCase().includes(q)||(a.group||'').toLowerCase().includes(q)||filt.some(x=>x.type.toLowerCase().includes(q))||showPids.some(id=>projects.find(p=>p.id===id).name.toLowerCase().includes(q)); if(!hit) return; }
+    items.push({a,showPids,filt,total:ptTotal(filt),latest:filt.reduce((m,x)=>(x.date||'')>m?(x.date||''):m,'')});
+  });
+  items.sort((x,y)=>sort==='name'?x.a.name.localeCompare(y.a.name,'id'):sort==='recent'?y.latest.localeCompare(x.latest):y.total-x.total);
+  if(!items.length) return `<div class="akun-empty" style="grid-column:1/-1"><div class="empty-icon">👤</div><p>Tidak ada akun yang cocok dengan filter.</p></div>`;
+  return items.map(({a,showPids,filt,total})=>{
+    const col=akunColor(a);
+    const blocks=showPids.map(pid=>{
+      const p=projects.find(x=>x.id===pid), mine=filt.filter(x=>x.projectId===pid).sort((x,y)=>(+y.amount||0)-(+x.amount||0));
+      const rows=mine.length?mine.map(x=>`<div class="pt-row"><span class="pt-type">${escH(x.type)}</span><span class="pt-amt" title="${ptHistTitle(x)}">${fmtNum(x.amount)}</span>${ptChip(x)}
+          <button class="act-icon" onclick="openPointModal(${pid},'${ptKey(x.type)}')">Edit</button>
+          <span class="pt-sub">${x.date?'Diperbarui '+fmtDate(x.date):''}${x.note?(x.date?' · ':'')+escH(x.note):''}</span></div>`).join('')
+        :`<div class="pt-none">Belum ada point <button class="act-icon" onclick="openPointModal(${pid},null,${a.id})">+ Catat</button></div>`;
+      return `<div class="pt-proj"><div class="pt-proj-hd">${projLogoHTML(p,26)}<span class="pt-proj-nm" onclick="openDetail(${pid})">${escH(p.name)}</span><span class="pt-proj-tt">${mine.length?fmtNum(ptTotal(mine)):''}</span></div>${rows}</div>`;
+    }).join('');
+    return `<div class="pt-card" style="--c:${col}">
+      <div class="pt-hdr"><div class="akun-avatar" style="background:${col}22;border:1px solid ${col}44;color:${col};width:42px;height:42px;border-radius:12px;font-size:20px">${akunAvatarInner(a)}</div>
+        <div class="pt-hname" onclick="openAkunDetail(${a.id});switchTab('akun')" title="Buka detail akun"><div class="pt-name">${escH(a.name)}</div><div class="pt-meta">${a.group?`<span>📁 ${escH(a.group)}</span>`:''}<span>${showPids.length} proyek diikuti</span></div></div>
+        <div class="pt-total"><span>TOTAL</span><b>${fmtNum(total)}</b></div></div>
+      <div class="pt-rows">${blocks||`<div class="pt-none">Akun ini belum mengikuti proyek. Pilih proyek di <b>Edit Akun</b> atau di form proyek.</div>`}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── modal ──
+let ptCtx={pid:null,key:null,mode:'total',rows:[]};
+function ptModeSet(m){ ptCtx.mode=m; ptModalPaint(); }
+function ptBuildRows(g,extra){
+  const ids=[...new Set([...akunOfProject(ptCtx.pid).map(a=>a.id),...(g?g.accs.map(r=>r.akunId):[]),...(extra?[extra]:[])])].filter(id=>ptAkun(id));
+  ptCtx.rows=ids.map(id=>{ const r=g&&g.accs.find(x=>x.akunId===id); return {akunId:id,amount:r?r.amount:''}; });
+}
+function ptOnProjChange(){ ptCtx.pid=+document.getElementById('pt-proj').value; ptBuildRows(null,null); if(ptCtx.mode==='akun'&&!ptCtx.rows.length) ptCtx.mode='total'; ptModalPaint(); }
+function ptBulkApply(){ const v=document.getElementById('pt-bulk').value; if(v==='') return; ptCtx.rows.forEach(r=>r.amount=v); ptModalPaint(); }
+function ptAddAkunRow(sel){ const id=+sel.value; if(!id) return; if(!ptCtx.rows.some(r=>r.akunId===id)) ptCtx.rows.push({akunId:id,amount:''}); ptModalPaint(); }
+function ptModalPaint(){
+  const m=ptCtx.mode;
+  document.getElementById('pt-mode-akun').className='btn btn-sm '+(m==='akun'?'btn-primary':'btn-ghost');
+  document.getElementById('pt-mode-total').className='btn btn-sm '+(m==='total'?'btn-primary':'btn-ghost');
+  document.getElementById('pt-wrap-total').style.display=m==='total'?'':'none';
+  document.getElementById('pt-wrap-akun').style.display=m==='akun'?'':'none';
+  document.getElementById('pt-akun-rows').innerHTML=ptCtx.rows.length?ptCtx.rows.map((r,i)=>{const a=ptAkun(r.akunId);const linked=(a.projectIds||[]).includes(ptCtx.pid);
+    return `<div class="pt-arow">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}${a.group?`<small> · ${escH(a.group)}</small>`:''}${linked?'':' <small class="pt-new">akan ditautkan ke proyek</small>'}</span>
+      <input type="number" min="0" step="any" value="${r.amount===''?'':escH(r.amount)}" placeholder="jumlah" oninput="ptCtx.rows[${i}].amount=this.value"></div>`;}).join('')
+    :`<div class="pt-none" style="margin-bottom:8px">Belum ada akun yang mengikuti proyek ini. Tambahkan akun di bawah, atau pakai <b>Total Proyek</b>.</div>`;
+  const rest=akunList.filter(a=>!ptCtx.rows.some(r=>r.akunId===a.id));
+  document.getElementById('pt-akun-add-wrap').innerHTML=rest.length?`<select onchange="ptAddAkunRow(this)" style="margin-top:8px"><option value="">➕ Tambah akun lain…</option>${rest.map(a=>`<option value="${a.id}">${escH(a.name)}</option>`).join('')}</select>`:'';
+}
+function openPointModal(pid,key,akunId){
+  if(!projects.length){ toast('Tambah proyek dulu di menu Proyek','error'); return; }
+  key=key?decodeURIComponent(key):null;
+  const sel=document.getElementById('pt-proj');
+  sel.innerHTML=projects.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(p=>`<option value="${p.id}">${escH(p.name)}${p.chain?' · '+escH(p.chain):''}</option>`).join('');
+  const fpv=document.getElementById('pt-proj-filter').value;
+  sel.value=String(pid||(fpv?+fpv:'')||sel.options[0].value); if(!sel.value) sel.selectedIndex=0;
+  sel.disabled=!!key;
+  const P=+sel.value, g=key?ptGroups(P).find(x=>x.type.toLowerCase()===key):null;
+  ptCtx={pid:P,key:g?key:null,mode:'total',rows:[]};
+  ptBuildRows(g,akunId);
+  ptCtx.mode=g?(g.accs.length?'akun':'total'):((akunId||ptCtx.rows.length)?'akun':'total');
+  document.getElementById('pt-type-list').innerHTML=[...new Set([...ptTypes(),...PT_SUGGEST])].map(t=>`<option value="${escH(t)}">`).join('');
+  document.getElementById('pt-modal-title').textContent=g?'Edit Point':'Tambah Point';
+  document.getElementById('pt-type').value=g?g.type:'';
+  document.getElementById('pt-amount').value=(g&&g.general)?g.general.amount:'';
+  document.getElementById('pt-bulk').value='';
+  document.getElementById('pt-date').value=todayStr();
+  document.getElementById('pt-note').value=g?(([g.general,...g.accs].filter(Boolean).find(r=>r.note)||{}).note||''):'';
+  ptModalPaint();
+  document.getElementById('point-modal').classList.add('open');
+  if(!g) setTimeout(()=>document.getElementById('pt-type').focus(),60);
+}
+function closePointModal(){ document.getElementById('point-modal').classList.remove('open'); }
+
+let ptSeq=0; const ptUid=()=>Date.now()*1000+(ptSeq++%1000);
+function savePoint(){
+  const c=ptCtx, pid=c.pid;
+  const type=document.getElementById('pt-type').value.trim().replace(/\s+/g,' ');
+  const date=document.getElementById('pt-date').value||todayStr(), note=document.getElementById('pt-note').value.trim();
+  if(!pid){ toast('Pilih proyek dulu','error'); return; }
+  if(!type){ toast('Isi jenis point','error'); document.getElementById('pt-type').focus(); return; }
+  const key=type.toLowerCase();
+  let gk=c.key!==null?c.key:key;
+  const grp=()=>points.filter(x=>x.projectId===pid&&x.type.toLowerCase()===gk);
+  if(c.key!==null&&key!==c.key&&points.some(x=>x.projectId===pid&&x.type.toLowerCase()===key)){ toast('Jenis point itu sudah ada di proyek ini','error'); return; }
+
+  // validasi dulu sebelum mengubah data
+  let totalAmt=null, filled=[];
+  if(c.mode==='total'){
+    totalAmt=ptNum(document.getElementById('pt-amount').value);
+    if(totalAmt===null||totalAmt<0){ toast('Isi jumlah point (angka 0 atau lebih)','error'); document.getElementById('pt-amount').focus(); return; }
+    if(grp().some(x=>x.akunId!==null)&&!confirm('Jenis point ini punya rincian per akun. Beralih ke Total Proyek akan menghapus rincian per akun. Lanjutkan?')) return;
+  } else {
+    filled=c.rows.map(r=>({akunId:r.akunId,amount:ptNum(r.amount)})).filter(r=>r.amount!==null&&r.amount>=0);
+    if(!filled.length){ toast('Isi jumlah point minimal untuk satu akun','error'); return; }
+    if(grp().some(x=>x.akunId===null)&&!confirm('Jenis point ini sudah dicatat sebagai total proyek. Beralih ke Per Akun akan mengganti total tersebut. Lanjutkan?')) return;
+  }
+
+  grp().forEach(x=>{ x.type=type; }); gk=key;
+  const upsert=(akunId,amount)=>{
+    let r=grp().find(x=>x.akunId===akunId);
+    if(r){ if(+r.amount!==amount) r.history=[...(r.history||[]),{date,amount}]; r.amount=amount; r.date=date; r.note=note; }
+    else points.push({id:ptUid(),projectId:pid,akunId,type,amount,date,note,history:[{date,amount}]});
+  };
+  if(c.mode==='total'){
+    points=points.filter(x=>!(x.projectId===pid&&x.type.toLowerCase()===gk&&x.akunId!==null));
+    upsert(null,totalAmt);
+  } else {
+    points=points.filter(x=>!(x.projectId===pid&&x.type.toLowerCase()===gk&&(x.akunId===null||!filled.some(f=>f.akunId===x.akunId))));
+    filled.forEach(f=>upsert(f.akunId,f.amount));
+    // akun yang dipilih tapi belum mengikuti proyek -> ditautkan agar relasi proyek ⇄ akun tetap konsisten
+    let linked=false;
+    filled.forEach(f=>{ const a=ptAkun(f.akunId); if(a&&!(a.projectIds||[]).includes(pid)){ a.projectIds=[...(a.projectIds||[]),pid]; linked=true; } });
+    if(linked){ try{ syncAccountCounts(); saveAkunData(); renderAkunGrid(); refreshAfterLink(); }catch(e){} }
+  }
+  savePoints(); closePointModal(); ptRender(); try{ renderProjPoints(); }catch(e){}
+  toast(c.key!==null?'Point diperbarui ✓':'Point disimpan ✓','success');
+}
+function delPointGroup(pid,key){
+  key=decodeURIComponent(key);
+  const g=ptGroups(pid).find(x=>x.type.toLowerCase()===key); if(!g) return;
+  if(!confirm('Hapus jenis point "'+g.type+'"'+(g.accs.length?' beserta rincian '+g.accs.length+' akun':'')+' dari proyek ini?')) return;
+  points=points.filter(x=>!(x.projectId===pid&&x.type.toLowerCase()===key)); savePoints(); ptRender(); try{ renderProjPoints(); }catch(e){}
+  toast('Point dihapus');
+}
+function renderProjPoints(){
+  const el=document.getElementById('dp-points'); if(!el) return;
+  const pid=activeDetailId, gs=ptGroups(pid);
+  const add=`<button class="btn btn-ghost btn-sm" onclick="openPointModal(${pid})">+ Tambah Point</button>`;
+  if(!gs.length){ el.innerHTML=`<div style="color:var(--text3);font-size:13px;margin-bottom:8px">Belum ada point untuk proyek ini.</div>${add}`; return; }
+  el.innerHTML=`<div style="font-size:13px;color:var(--text2);margin-bottom:8px">Total: <b style="color:var(--text);font-family:'DM Mono',monospace">${fmtNum(gs.reduce((n,g)=>n+g.total,0))}</b> dari ${gs.length} jenis</div>`+
+    gs.map(g=>`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1;min-width:90px;font-size:13px;font-weight:600;color:var(--text)">${escH(g.type)}</span>
+        <span style="font-size:14px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text)">${fmtNum(g.total)}</span>
+        <button class="act-icon" onclick="openPointModal(${pid},'${ptKey(g.type)}')">Edit</button></div>
+      ${g.accs.map(r=>{const a=ptAkun(r.akunId);return `<div class="pt-acc" style="margin-top:6px">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}</span><span class="pt-acc-amt">${fmtNum(r.amount)}</span>${ptChip(r)}</div>`;}).join('')}</div>`).join('')+add;
+}
+function exportPointCSV(){
+  if(!points.length){ toast('Belum ada point untuk diexport','error'); return; }
+  const q=t=>`"${String(t==null?'':t).replace(/"/g,'""')}"`;
+  const h=['Proyek','Chain','Status','Akun','Grup Akun','Jenis Point','Jumlah Point','Tanggal Diperbarui','Catatan'];
+  const rows=points.map(x=>{ const p=projects.find(pp=>pp.id===x.projectId)||{}, a=x.akunId!=null?ptAkun(x.akunId):null;
+    return [q(p.name||'(proyek dihapus)'),p.chain||'',p.status||'',q(a?a.name:'(total proyek)'),q(a?a.group:''),q(x.type),x.amount,x.date||'',q(x.note)]; });
+  const csv='\ufeff'+[h,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='point_proyek_'+todayStr()+'.csv'; a.click(); toast('Point diexport ✓','success');
 }
 
 // ── RELASI PROYEK ⇄ AKUN ──
@@ -4196,6 +4593,7 @@ function saveAkun(){
 function delAkun(id){
   if(confirm('Hapus akun ini?')){
     akunList = akunList.filter(a=>a.id!==id);
+    { const n0=points.length; points=points.filter(x=>x.akunId!==id); if(points.length!==n0) savePoints(); }
     syncAccountCounts();
     saveAkunData(); renderAkunGrid(); refreshAfterLink();
     if(activeAkunId===id) closeAkunDetail();
