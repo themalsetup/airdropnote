@@ -1597,6 +1597,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .pt-arow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
 .pt-arow input{width:130px!important;flex:none}
 .pt-new{color:var(--glow-amber)!important}
+.pt-gh{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);padding:6px 0 2px 2px}
+.pt-link{cursor:pointer;transition:color .15s}
+.pt-link:hover{color:var(--accent1);text-decoration:underline}
+.pt-sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;color:var(--text);border-bottom:1px solid var(--border2);padding:6px 0 8px;margin-top:8px}
+.pt-sec:first-child{margin-top:0}
+.pt-sec span{font-size:11px;font-weight:600;color:var(--text3)}
 .pt-arow input,.pt-bulk input,#pt-akun-add-wrap select{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;max-width:100%}
 .pt-arow input:focus,.pt-bulk input:focus,#pt-akun-add-wrap select:focus{border-color:var(--accent1);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent1) 18%,transparent)}
 [data-theme="brutal"] .pt-arow input,[data-theme="brutal"] .pt-bulk input,[data-theme="brutal"] #pt-akun-add-wrap select{background:#fff;border:2px solid #0F0F0F;border-radius:0}
@@ -1604,6 +1610,70 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 [data-theme="brutal"] .pt-grp{background:#F5F3ED;border:2px solid #0F0F0F;border-radius:0}
 [data-theme="brutal"] .pt-grp>.pt-row{background:none;border:none}
 [data-theme="brutal"] .pt-proj-tt{color:#0F0F0F}
+/* ════ CHECK-IN HARIAN ════ */
+.ck-toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:4px 0 12px}
+.ck-set,.ck-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ck-int{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.ck-int select,.ck-add select{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:7px 10px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;max-width:100%}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.ck-card{background:var(--bg2);border:1px solid var(--c);border-left:5px solid var(--c);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ck-card{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 13%,var(--bg2)),var(--bg2) 70%);border-color:color-mix(in srgb,var(--c) 42%,transparent);border-left-color:var(--c)}
+.ck-chip{font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap}
+.ck-meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--text2)}
+.ck-meta b{color:var(--text)}
+.ck-dots{display:flex;gap:4px;flex-wrap:wrap}
+.ck-dot{width:14px;height:14px;border-radius:4px;background:var(--bg4);border:1px solid var(--border2)}
+.ck-dot.ok{background:var(--k-green);border-color:var(--k-green)}
+.ck-dot.miss{background:color-mix(in srgb,var(--k-red) 22%,transparent);border-color:var(--k-red)}
+.ck-dot.now{border:2px solid var(--k-amber);background:color-mix(in srgb,var(--k-amber) 22%,transparent)}
+.ck-dot.off{opacity:.35}
+.ck-act{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{text-decoration:none}
+.ck-quick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text2);margin:-4px 0 8px}
+#ck-banner{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);width:min(94vw,520px);background:var(--bg2);border:2px solid var(--k-red);border-radius:var(--radius-lg);box-shadow:0 18px 50px -10px rgba(0,0,0,.6);padding:14px 16px;z-index:5000;transition:transform .35s cubic-bezier(.34,1.3,.64,1);display:flex;flex-direction:column;gap:8px}
+#ck-banner.show{transform:translate(-50%,0)}
+.ck-b-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--text)}
+.ck-b-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--border)}
+.ck-b-nm{flex:1;min-width:100px;font-weight:600;color:var(--text);font-size:14px;overflow-wrap:anywhere}
+.ck-b-more{font-size:12px;color:var(--text2)}
+.ck-b-ft{display:flex;justify-content:flex-end}
+[data-theme="brutal"] .ck-card{background:#fff;border:2px solid #0F0F0F;border-left:10px solid var(--c);border-radius:0;box-shadow:5px 5px 0 #0F0F0F}
+[data-theme="brutal"] #ck-banner{background:#fff;border:3px solid #0F0F0F;border-radius:0;box-shadow:6px 6px 0 #FF5A1F}
+[data-theme="brutal"] .ck-int select,[data-theme="brutal"] .ck-add select{background:#fff;border:2px solid #0F0F0F;border-radius:0}
+@media(max-width:600px){.ck-toolbar{flex-direction:column;align-items:stretch}.ck-add select{flex:1}}
+/* ── check-in per akun ── */
+.ck-accs{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--border);padding-top:10px}
+.ck-prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text2)}
+.ck-prog b{color:var(--text)}
+.ck-bar{flex:1;height:6px;border-radius:3px;background:var(--bg4);overflow:hidden;min-width:60px}
+.ck-bar i{display:block;height:100%;background:var(--k-green);border-radius:3px;transition:width .3s}
+.ck-pend{font-size:12px;color:var(--text2);overflow-wrap:anywhere}
+.ck-pend b{color:var(--k-red)}
+.ck-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ck-acc{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 4px;border-radius:99px;font-size:12px;border:1px solid;font-family:var(--font-body);background:transparent;line-height:1.3}
+button.ck-acc{cursor:pointer}
+.ck-acc.ok{color:var(--k-green);background:color-mix(in srgb,var(--k-green) 13%,transparent);border-color:color-mix(in srgb,var(--k-green) 45%,transparent)}
+.ck-acc.no{color:var(--k-red);background:color-mix(in srgb,var(--k-red) 11%,transparent);border-color:color-mix(in srgb,var(--k-red) 45%,transparent)}
+.ck-acc .pt-link{color:var(--text)}
+.ck-tg{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:none;font-size:11px;font-weight:800;cursor:pointer;padding:0;color:inherit;background:color-mix(in srgb,currentColor 22%,transparent)}
+span.ck-tg{cursor:default}
+.ck-todo{background:var(--bg2);border:1px solid color-mix(in srgb,var(--k-red) 50%,transparent);border-left:5px solid var(--k-red);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:14px}
+.ck-todo.ok{border-color:color-mix(in srgb,var(--k-green) 50%,transparent);border-left-color:var(--k-green)}
+.ck-todo-h{font-weight:700;color:var(--text);font-size:14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.ck-todo-h span{font-size:12px;font-weight:600;color:var(--text3)}
+.ck-todo-r{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--border)}
+.ck-todo-p{display:flex;flex-direction:column;min-width:130px;font-weight:700;color:var(--text);font-size:14px}
+.ck-todo-p small{font-weight:500;font-size:11px;color:var(--text3)}
+.ck-todo-r .ck-chips{flex:1;min-width:160px}
+.ck-b-row2{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--border)}
+.ck-b-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ck-b-top .ck-b-nm small{color:var(--text3);font-weight:500;font-size:12px}
+.ck-arow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)}
+.ck-arow:first-child{border-top:none}
+.ck-arow-nm{flex:1;min-width:0;font-weight:600;font-size:13px;color:var(--text)}
+[data-theme="brutal"] .ck-todo{background:#fff;border:2px solid #0F0F0F;border-left:10px solid var(--k-red);border-radius:0;box-shadow:5px 5px 0 #0F0F0F}
+[data-theme="brutal"] .ck-todo.ok{border-left-color:var(--k-green)}
+[data-theme="brutal"] .ck-acc{border-radius:0;border-width:2px}
 </style>
 <style id="icon-menu-css">
 /* ── perbaikan: daftar "Perlu Perhatian" membuat halaman HP melebar ── */
@@ -1790,6 +1860,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
             <span class="nav-icon">🔔</span>
             <span class="nav-label">Alarm Deadline</span>
             <span class="nav-badge" id="alarm-badge-sidebar" style="display:none">0</span>
+          </button>
+          <button class="nav-item" id="nav-checkin" onclick="switchTab('checkin')">
+            <span class="nav-icon">✅</span>
+            <span class="nav-label">Check-in Harian</span>
+            <span class="nav-badge" id="ck-badge" style="display:none">0</span>
           </button>
         </div></div>
       </div>
@@ -2037,15 +2112,34 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
           <select id="pt-proj-filter" onchange="ptRender()"></select>
           <select id="pt-akun-filter" onchange="ptRender()"></select>
           <select id="pt-type-filter" onchange="ptRender()"></select>
-          <select id="pt-sort" onchange="ptRender()">
-            <option value="total">Urut: Point terbanyak</option>
-            <option value="name">Urut: Nama A–Z</option>
-            <option value="recent">Urut: Terbaru diperbarui</option>
-          </select>
+          <select id="pt-sort" onchange="ptRender()"></select>
           <button class="btn btn-ghost btn-sm" onclick="exportPointCSV()" title="Export semua point ke CSV">⬇ CSV Point</button>
           <button class="btn btn-primary btn-sm" onclick="openPointModal()">+ Tambah Point</button>
         </div>
         <div class="pt-grid" id="pt-list"></div>
+      </div>
+
+      <!-- CHECK-IN HARIAN PAGE -->
+      <div class="page-section" id="section-checkin">
+        <div class="stats" id="ck-stats"></div>
+        <div class="ck-toolbar">
+          <div class="ck-set">
+            <button class="btn btn-sm" id="ck-btn-sound" onclick="ckToggleSound()"></button>
+            <button class="btn btn-sm" id="ck-btn-notif" onclick="ckToggleNotif()"></button>
+            <label class="ck-int">Ulangi tiap
+              <select id="ck-interval" onchange="ckSetInterval(this.value)">
+                <option value="15">15 menit</option><option value="30">30 menit</option><option value="60">1 jam</option><option value="120">2 jam</option><option value="180">3 jam</option>
+              </select></label>
+            <button class="btn btn-ghost btn-sm" onclick="ckTestAlarm()">▶ Tes Alarm</button>
+          </div>
+          <div class="ck-add">
+            <select id="ck-add-proj"></select>
+            <button class="btn btn-primary btn-sm" onclick="ckAddFromPage()">+ Aktifkan Check-in</button>
+          </div>
+        </div>
+        <div class="pt-hint" style="margin:0 0 14px">⏰ Hari check-in berganti setiap <b>pukul 07:00 WIB</b> (reset otomatis). Selama belum ditandai selesai, pengingat berbunyi dan muncul berulang sesuai jeda di atas, dan berhenti sendiri setelah masa check-in berakhir. Pengingat aktif saat aplikasi terbuka di browser.</div>
+        <div id="ck-todo"></div>
+        <div class="ck-grid" id="ck-list"></div>
       </div>
 
       <!-- EXPLORER PAGE -->
@@ -2202,6 +2296,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
         <div class="wallet-list" id="wallet-list"></div>
       </div>
 
+      <!-- Check-in Harian -->
+      <div class="detail-section">
+        <div class="detail-section-title">✅ Check-in Harian</div>
+        <div id="dp-checkin"></div>
+      </div>
+
       <!-- Point Proyek -->
       <div class="detail-section">
         <div class="detail-section-title">🏆 Point Proyek</div>
@@ -2317,6 +2417,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
         <div id="adp-projects"></div>
       </div>
       <div class="detail-section">
+        <div class="detail-section-title">✅ Check-in Hari Ini</div>
+        <div id="adp-checkin"></div>
+      </div>
+      <div class="detail-section">
         <div class="detail-section-title">💰 Hasil Airdrop</div>
         <div id="adp-results"></div>
       </div>
@@ -2417,6 +2521,33 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closePointModal()">Batal</button>
       <button class="btn btn-primary" onclick="savePoint()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="checkin-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="ck-modal-title">Atur Check-in Harian</h3>
+      <button class="modal-close" onclick="closeCheckinModal()">✕</button>
+    </div>
+    <div class="form-row"><label>Proyek *</label><select id="ck-proj"></select></div>
+    <div class="fg2">
+      <div class="form-row"><label>Mulai (hari check-in pertama)</label><input id="ck-start" type="date"></div>
+      <div class="form-row"><label>Berakhir (opsional)</label><input id="ck-end" type="date"></div>
+    </div>
+    <div class="ck-quick">
+      <span>Masa check-in:</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="ckQuickEnd(7)">7 hari</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="ckQuickEnd(14)">14 hari</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="ckQuickEnd(30)">30 hari</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="ckQuickEnd(0)">Tanpa batas</button>
+    </div>
+    <div class="pt-hint">Hari check-in dimulai pukul <b>07:00 WIB</b>. Tanggal berakhir adalah <b>hari check-in terakhir</b>; pengingat berhenti otomatis setelah hari itu selesai (pukul 07:00 WIB berikutnya). Kosongkan tanggal berakhir agar berulang terus sampai kamu menghentikannya.</div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" id="ck-btn-remove" style="margin-right:auto;display:none" onclick="ckRemove()">🗑 Hapus Check-in</button>
+      <button class="btn btn-ghost" onclick="closeCheckinModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveCheckin()">Simpan</button>
     </div>
   </div>
 </div>
@@ -3213,7 +3344,7 @@ function renderDetail(){
   document.getElementById('dp-pct').textContent=pct+'%';
   document.getElementById('dp-progbar').style.width=pct+'%';
 
-  renderTasks(); renderWallets(); renderLogs(); renderSocials(); renderProjResults(); renderProjPoints();
+  renderTasks(); renderWallets(); renderLogs(); renderSocials(); renderProjResults(); renderProjPoints(); renderProjCheckin();
   document.getElementById('dp-notes').textContent=p.notes||'Belum ada catatan.';
 }
 
@@ -3734,7 +3865,7 @@ function switchTab(tab){
   if(sec) sec.classList.add('active');
 
   // Update sidebar nav items
-  ['dashboard','proyek','akun','rekap','point','explorer','users'].forEach(t => {
+  ['dashboard','proyek','akun','rekap','point','checkin','explorer','users'].forEach(t => {
     const el = document.getElementById('nav-'+t);
     if(el) el.classList.toggle('active', t === tab);
   });
@@ -3752,6 +3883,7 @@ function switchTab(tab){
     akun:      ['Manajemen Akun',    'Kelola semua akun yang kamu gunakan untuk ikut airdrop'],
     rekap:     ['Rekap Proyek',      'Lihat daftar proyek per tahun atau per bulan'],
     point:     ['Point Proyek',      'Catat jenis dan jumlah point dari setiap proyek yang kamu ikuti'],
+    checkin:   ['Check-in Harian',   'Pengingat check-in tiap hari, reset pukul 07:00 WIB'],
     explorer:  ['Block Explorer',    'Daftar link explorer dari setiap jaringan blockchain'],
     users:     ['Kelola User',       'Tambah, edit, dan atur hak akses user yang bisa login'],
   };
@@ -3765,6 +3897,7 @@ function switchTab(tab){
   if(tab === 'akun')     renderAkunGrid();
   if(tab === 'rekap')    rekapInit();
   if(tab === 'point')    ptRender();
+  if(tab === 'checkin')  ckRender();
   if(tab === 'explorer' && !explorerLoaded) renderExplorer();
   if(tab === 'users')    renderUserGrid();
 
@@ -3876,6 +4009,286 @@ function saveAkunData(){
   document.getElementById('saved-txt').textContent='auto-saved '+n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 }
 
+// ── CHECK-IN HARIAN ──
+// Hari check-in berganti setiap pukul 07:00 WIB (= 00:00 UTC). Kunci hari = tanggal UTC (YYYY-MM-DD),
+// yaitu tanggal WIB saat hari check-in itu dimulai (mis. kunci 2026-12-20 = 20 Des 07:00 WIB s/d 21 Des 07:00 WIB).
+// p.checkin = { enabled, start, end, done:{'YYYY-MM-DD':timestamp}, endNoted }
+let ckSettings=(()=>{try{return Object.assign({sound:true,notif:true,interval:60},JSON.parse(localStorage.getItem('w3_checkin_settings')||'{}'));}catch(e){return {sound:true,notif:true,interval:60};}})();
+let ckState=(()=>{try{return JSON.parse(localStorage.getItem('w3_checkin_state')||'{}')||{};}catch(e){return {};}})();
+function ckSaveSettings(){ localStorage.setItem('w3_checkin_settings',JSON.stringify(ckSettings)); }
+function ckSaveState(){ localStorage.setItem('w3_checkin_state',JSON.stringify(ckState)); }
+const ckBaseTitle=document.title;
+const ckKey=(d)=>(d||new Date()).toISOString().slice(0,10);
+const ckAddDays=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+function ckCountdown(){ const ms=Math.max(0,Date.parse(ckAddDays(ckKey(),1)+'T00:00:00Z')-Date.now()), h=Math.floor(ms/3.6e6), m=Math.floor(ms%3.6e6/6e4); return h+'j '+m+'m'; }
+// ── per akun: tiap akun yang join proyek punya status check-in sendiri ──
+// c.accDone = { 'YYYY-MM-DD': { akunId: timestamp } }.  Proyek dianggap "sudah" bila SEMUA akun yang join sudah check-in.
+// Bila proyek belum punya akun, check-in dicatat per proyek (c.done).
+function ckAccs(p){ return akunOfProject(p.id).slice().sort(ptAkunCmp); }
+function ckAccDone(p,key,aid){ const m=p.checkin&&p.checkin.accDone&&p.checkin.accDone[key]; return !!(m&&m[aid]); }
+function ckAccPending(p,key){ key=key||ckKey(); return ckAccs(p).filter(a=>!ckAccDone(p,key,a.id)); }
+// jaga c.done (dipakai streak & riwayat) tetap sinkron dengan status per akun; return true bila ada perubahan
+function ckSyncDone(p,key){
+  const c=p.checkin; if(!c) return false; key=key||ckKey(); c.done=c.done||{};
+  const accs=ckAccs(p); if(!accs.length) return false;
+  c.accDone=c.accDone||{}; let ch=false;
+  if(c.done[key]&&!c.accDone[key]){ c.accDone[key]={}; accs.forEach(a=>c.accDone[key][a.id]=c.done[key]); ch=true; }   // migrasi data lama
+  const all=accs.every(a=>ckAccDone(p,key,a.id));
+  if(all&&!c.done[key]){ c.done[key]=Date.now(); ch=true; } else if(!all&&c.done[key]){ delete c.done[key]; ch=true; }
+  return ch;
+}
+function ckStatus(p,key){
+  const c=p&&p.checkin; if(!c) return 'none';
+  key=key||ckKey();
+  if(c.end&&key>c.end) return 'ended';
+  if(!c.enabled) return 'stopped';
+  if(c.start&&key<c.start) return 'wait';
+  const accs=ckAccs(p);
+  if(accs.length) return (accs.every(a=>ckAccDone(p,key,a.id))||(c.done&&c.done[key]&&!(c.accDone&&c.accDone[key])))?'done':'pending';
+  return (c.done&&c.done[key])?'done':'pending';
+}
+function ckPendingList(){ const k=ckKey(); return projects.filter(p=>ckStatus(p,k)==='pending'); }
+function ckStreak(p){ const c=p.checkin; if(!c||!c.done) return 0; let k=ckKey(); if(!c.done[k]) k=ckAddDays(k,-1); let n=0; while(c.done[k]){ n++; k=ckAddDays(k,-1); } return n; }
+function ckDots(p){
+  const c=p.checkin, today=ckKey(); let out='';
+  for(let i=13;i>=0;i--){
+    const k=ckAddDays(today,-i), inRange=(!c.start||k>=c.start)&&(!c.end||k<=c.end);
+    const cls=!inRange?'off':(c.done&&c.done[k]?'ok':(k===today?'now':'miss'));
+    out+=`<span class="ck-dot ${cls}" title="${fmtDate(k)}${cls==='ok'?' · sudah':cls==='miss'?' · terlewat':cls==='now'?' · hari ini':''}"></span>`;
+  }
+  return out;
+}
+
+// ── suara, notifikasi, banner ──
+let ckCtx=null;
+function ckAudio(){ if(!ckCtx){ try{ ckCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ckCtx; }
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ const c=ckAudio(); if(c&&c.state==='suspended') c.resume(); },{passive:true}));
+function ckPlayAlarm(){
+  const c=ckAudio(); if(!c) return false;
+  const go=()=>{ const t0=c.currentTime;
+    for(let r=0;r<3;r++) [880,660].forEach((f,i)=>{ const t=t0+r*0.95+i*0.24, o=c.createOscillator(), g=c.createGain();
+      o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.2,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.23); }); };
+  if(c.state==='running'){ go(); return true; }
+  try{ c.resume().then(()=>{ if(c.state==='running') go(); }).catch(()=>{}); }catch(e){}
+  return false;
+}
+function ckNotify(pend,test){
+  if(!ckSettings.notif||!('Notification' in window)||Notification.permission!=='granted') return;
+  try{
+    const k=ckKey(), names=pend.map(p=>{ const n=p.id!==undefined?ckAccPending(p,k).length:0; return p.name+(n?' ('+n+' akun)':''); });
+    const n=new Notification(test?'🔔 Tes pengingat check-in':'✅ Check-in harian belum dikerjakan',{body:test?'Notifikasi check-in berfungsi.':(names.slice(0,4).join(', ')+(names.length>4?' +'+(names.length-4)+' lagi':'')),tag:'w3-checkin',renotify:true,requireInteraction:true});
+    n.onclick=()=>{ try{ window.focus(); switchTab('checkin'); n.close(); }catch(e){} };
+  }catch(e){}   // Chrome Android tidak mendukung konstruktor Notification -> cukup banner + suara
+}
+function ckHideBanner(){ const el=document.getElementById('ck-banner'); if(el) el.classList.remove('show'); }
+function ckShowBanner(pend,blocked){
+  let el=document.getElementById('ck-banner'); if(!el){ el=document.createElement('div'); el.id='ck-banner'; document.body.appendChild(el); }
+  const k=ckKey();
+  const rows=pend.slice(0,4).map(p=>{
+    const accs=ckAccs(p), pa=accs.filter(a=>!ckAccDone(p,k,a.id));
+    const link=p.link?`<a class="btn btn-ghost btn-sm" href="${escH(p.link)}" target="_blank" rel="noopener">Buka link</a>`:'';
+    if(!accs.length) return `<div class="ck-b-row"><span class="ck-b-nm">${escH(p.name)}</span>${link}<button class="btn btn-primary btn-sm" onclick="ckToggleDone(${p.id})">✔ Selesai</button></div>`;
+    const chips=pa.slice(0,6).map(a=>`<button class="ck-acc no" onclick="ckToggleAkun(${p.id},${a.id})" title="Tandai sudah check-in"><span class="ck-tg">○</span>${escH(a.name)}</button>`).join('')+(pa.length>6?`<span class="ck-b-more">+${pa.length-6} lagi</span>`:'');
+    return `<div class="ck-b-row2"><div class="ck-b-top"><span class="ck-b-nm">${escH(p.name)} <small>· ${pa.length}/${accs.length} akun belum</small></span>${link}<button class="btn btn-primary btn-sm" onclick="ckToggleDone(${p.id})">✔ Semua</button></div><div class="ck-chips">${chips}</div></div>`;
+  }).join('');
+  el.innerHTML=`<div class="ck-b-hd"><b>⏰ Check-in harian belum dikerjakan</b><button class="modal-close" onclick="ckHideBanner()" title="Tutup">✕</button></div>${rows}${pend.length>4?`<div class="ck-b-more">+${pend.length-4} proyek lagi</div>`:''}${blocked?'<div class="ck-b-more">🔇 Suara belum aktif — ketuk layar sekali agar alarm berbunyi.</div>':''}<div class="ck-b-ft"><button class="btn btn-ghost btn-sm" onclick="ckHideBanner();switchTab(\'checkin\')">Buka Check-in Harian</button></div>`;
+  el.classList.add('show');
+}
+function ckRemind(pend){
+  let blocked=false;
+  if(ckSettings.sound){ const ok=ckPlayAlarm(); blocked=!ok&&(!ckCtx||ckCtx.state!=='running'); }
+  ckNotify(pend); ckShowBanner(pend,blocked);
+}
+function ckBadge(n){
+  const b=document.getElementById('ck-badge'); if(b){ b.textContent=n; b.style.display=n?'':'none'; }
+  document.title=(n?'('+n+') ':'')+ckBaseTitle;
+}
+function ckEnded(){
+  const k=ckKey(); let changed=false;
+  projects.forEach(p=>{ if(p.checkin&&p.checkin.end&&k>p.checkin.end&&!p.checkin.endNoted){ p.checkin.endNoted=true; changed=true; toast('Masa check-in "'+p.name+'" berakhir — pengingat dihentikan'); } });
+  if(changed) save();
+}
+function ckTick(force){
+  if(!isLoggedIn()) return;
+  const key=ckKey(), now=Date.now();
+  ckEnded();
+  { let ch=false; projects.forEach(p=>{ if(p.checkin&&ckSyncDone(p,key)) ch=true; }); if(ch) save(); }
+  const pend=ckPendingList();
+  ckBadge(pend.length);
+  if(typeof currentTab!=='undefined'&&currentTab==='checkin') ckRender();
+  if(!pend.length){ ckHideBanner(); if(ckState.key!==key){ ckState.key=key; ckSaveState(); } return; }
+  const due=force||ckState.key!==key||!ckState.last||(now-ckState.last)>=ckSettings.interval*60000;
+  if(due){ ckState.key=key; ckState.last=now; ckSaveState(); ckRemind(pend); }
+  else{ const el=document.getElementById('ck-banner'); if(el&&el.classList.contains('show')) ckShowBanner(pend,false); }
+}
+function ckAfterChange(){ ckTick(false); ckRender(); try{ renderProjCheckin(); }catch(e){} try{ renderAkunCheckin(); }catch(e){} try{ if(currentTab==='dashboard') renderAnalytics(); }catch(e){} }
+
+// ── aksi ──
+function ckToggleDone(pid){
+  const p=projects.find(x=>x.id===pid); if(!p||!p.checkin) return;
+  const k=ckKey(), accs=ckAccs(p); p.checkin.done=p.checkin.done||{};
+  let msg;
+  if(accs.length){
+    p.checkin.accDone=p.checkin.accDone||{}; const m=(p.checkin.accDone[k]=p.checkin.accDone[k]||{});
+    const all=accs.every(a=>m[a.id]);
+    if(all){ accs.forEach(a=>delete m[a.id]); msg='Check-in semua akun dibatalkan'; }
+    else { accs.forEach(a=>{ if(!m[a.id]) m[a.id]=Date.now(); }); msg='Semua akun "'+p.name+'" sudah check-in ✓'; }
+    ckSyncDone(p,k);
+  } else {
+    if(p.checkin.done[k]){ delete p.checkin.done[k]; msg='Check-in dibatalkan'; } else { p.checkin.done[k]=Date.now(); msg='Check-in "'+p.name+'" tercatat ✓'; }
+  }
+  save(); ckAfterChange(); toast(msg,'success');
+}
+function ckToggleAkun(pid,aid){
+  const p=projects.find(x=>x.id===pid), a=akunList.find(x=>x.id===aid); if(!p||!p.checkin||!a) return;
+  const k=ckKey(); p.checkin.accDone=p.checkin.accDone||{}; const m=(p.checkin.accDone[k]=p.checkin.accDone[k]||{});
+  let msg; if(m[aid]){ delete m[aid]; msg='Check-in '+a.name+' dibatalkan'; } else { m[aid]=Date.now(); msg=a.name+' sudah check-in di '+p.name+' ✓'; }
+  ckSyncDone(p,k); save(); ckAfterChange(); toast(msg,'success');
+}
+function ckSetEnabled(pid,on){ const p=projects.find(x=>x.id===pid); if(!p||!p.checkin) return; p.checkin.enabled=on; save(); ckAfterChange(); toast(on?'Check-in diaktifkan lagi ✓':'Check-in dihentikan','success'); }
+function ckToggleSound(){ ckSettings.sound=!ckSettings.sound; ckSaveSettings(); ckRender(); }
+function ckSetInterval(v){ ckSettings.interval=+v||60; ckSaveSettings(); }
+async function ckToggleNotif(){
+  if(!('Notification' in window)){ toast('Browser ini tidak mendukung notifikasi','error'); return; }
+  if(Notification.permission==='default'){ const r=await Notification.requestPermission(); ckSettings.notif=(r==='granted'); }
+  else if(Notification.permission==='granted') ckSettings.notif=!ckSettings.notif;
+  else { toast('Notifikasi diblokir. Izinkan lewat pengaturan situs di browser.','error'); return; }
+  ckSaveSettings(); ckRender();
+}
+function ckTestAlarm(){ ckPlayAlarm(); ckNotify([{name:'Contoh proyek'}],true); toast('Tes alarm dijalankan — jika tidak berbunyi, ketuk layar lalu coba lagi'); }
+
+// ── modal jadwal ──
+let ckEditing=false;
+function openCheckinModal(pid){
+  if(!projects.length){ toast('Tambah proyek dulu di menu Proyek','error'); return; }
+  const sel=document.getElementById('ck-proj');
+  sel.innerHTML=projects.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(p=>`<option value="${p.id}">${escH(p.name)}${p.chain?' · '+escH(p.chain):''}</option>`).join('');
+  sel.value=String(pid||sel.options[0].value); if(!sel.value) sel.selectedIndex=0;
+  const p=projects.find(x=>x.id===+sel.value), c=p&&p.checkin;
+  ckEditing=!!c; sel.disabled=!!pid;
+  document.getElementById('ck-start').value=c?c.start:ckKey();
+  document.getElementById('ck-end').value=c?(c.end||''):'';
+  document.getElementById('ck-modal-title').textContent=c?'Atur Check-in Harian':'Aktifkan Check-in Harian';
+  document.getElementById('ck-btn-remove').style.display=c?'':'none';
+  document.getElementById('checkin-modal').classList.add('open');
+}
+function closeCheckinModal(){ document.getElementById('checkin-modal').classList.remove('open'); }
+function ckQuickEnd(n){ const st=document.getElementById('ck-start').value||ckKey(); document.getElementById('ck-end').value=n?ckAddDays(st,n-1):''; }
+function saveCheckin(){
+  const pid=+document.getElementById('ck-proj').value, p=projects.find(x=>x.id===pid); if(!p){ toast('Pilih proyek dulu','error'); return; }
+  const start=document.getElementById('ck-start').value, end=document.getElementById('ck-end').value;
+  if(!start){ toast('Isi tanggal mulai','error'); return; }
+  if(end&&end<start){ toast('Tanggal berakhir tidak boleh sebelum tanggal mulai','error'); return; }
+  const old=p.checkin||{};
+  p.checkin={enabled:true,start,end:end||'',done:old.done||{},endNoted:!!(end&&ckKey()>end&&old.endNoted)};
+  save(); closeCheckinModal(); ckAfterChange();
+  toast(ckEditing?'Jadwal check-in diperbarui ✓':'Check-in harian diaktifkan ✓','success');
+  if(ckStatus(p)==='ended') toast('Catatan: tanggal berakhir sudah lewat, jadi pengingat tidak akan berbunyi');
+}
+function ckRemove(){
+  const p=projects.find(x=>x.id===+document.getElementById('ck-proj').value); if(!p||!p.checkin) return;
+  if(!confirm('Hapus check-in harian "'+p.name+'" beserta riwayatnya?')) return;
+  delete p.checkin; save(); closeCheckinModal(); ckAfterChange(); toast('Check-in dihapus');
+}
+function ckAddFromPage(){ const v=+document.getElementById('ck-add-proj').value; openCheckinModal(v||undefined); }
+
+// ── tampilan ──
+const CK_META={pending:['Belum check-in','red'],done:['Sudah check-in','green'],wait:['Belum dimulai','blue'],stopped:['Dihentikan','amber'],ended:['Masa check-in berakhir','']};
+const CK_RANK={pending:0,done:1,wait:2,stopped:3,ended:4};
+function ckChip(st,p){ const m=CK_META[st]; if(!m) return ''; const col=m[1]?`var(--k-${m[1]})`:'var(--text3)'; return `<span class="ck-chip" style="--c:${col}">${m[0]}${st==='wait'&&p.checkin.start?' · '+fmtDate(p.checkin.start):''}</span>`; }
+function ckPeriod(p){ const c=p.checkin; return `📅 ${fmtDate(c.start)} → ${c.end?fmtDate(c.end):'tanpa batas akhir'}`; }
+function ckActions(p,st,full){
+  const id=p.id, out=[], hasAcc=ckAccs(p).length>0;
+  if(st==='pending') out.push(`<button class="btn btn-primary btn-sm" onclick="ckToggleDone(${id})">${hasAcc?'✔ Semua Akun Sudah':'✔ Sudah Check-in'}</button>`);
+  if(st==='done') out.push(`<button class="btn btn-ghost btn-sm" onclick="ckToggleDone(${id})">↩ Batalkan${hasAcc?' Semua':''}</button>`);
+  if((st==='pending'||st==='done')&&p.link) out.push(`<a class="btn btn-ghost btn-sm" href="${escH(p.link)}" target="_blank" rel="noopener">🔗 Buka Link</a>`);
+  if(st==='stopped') out.push(`<button class="btn btn-primary btn-sm" onclick="ckSetEnabled(${id},true)">▶ Aktifkan Lagi</button>`);
+  out.push(`<button class="btn btn-ghost btn-sm" onclick="openCheckinModal(${id})">${st==='ended'?'Perpanjang':'Atur'}</button>`);
+  if(st==='pending'||st==='done'||st==='wait') out.push(`<button class="btn btn-ghost btn-sm" onclick="ckSetEnabled(${id},false)">⏹ Hentikan</button>`);
+  return out.join('');
+}
+// blok daftar akun: siapa yang sudah / belum check-in
+function ckAccChips(p,key,interactive){
+  const accs=ckAccs(p), hasG=accs.some(a=>ptGrpName(a)); let last=null, out='';
+  accs.forEach(a=>{
+    const g=ptGrpName(a)||'Tanpa Grup'; if(hasG&&g!==last){ out+=`<div class="pt-gh" style="width:100%">📁 ${escH(g)}</div>`; last=g; }
+    const ok=ckAccDone(p,key,a.id);
+    out+=`<span class="ck-acc ${ok?'ok':'no'}">${interactive?`<button class="ck-tg" onclick="ckToggleAkun(${p.id},${a.id})" title="${ok?'Batalkan check-in akun ini':'Tandai sudah check-in'}">${ok?'✔':'○'}</button>`:`<span class="ck-tg">${ok?'✔':'○'}</span>`}<span class="pt-link" onclick="ptOpenAkun(${a.id})" title="Lihat detail akun">${escH(a.name)}</span></span>`;
+  });
+  return out;
+}
+function ckAccBlock(p,st,key){
+  const accs=ckAccs(p);
+  if(!accs.length) return `<div class="ck-accs"><div class="pt-none">Belum ada akun yang join proyek ini. <button class="act-icon" onclick="openEditModal(${p.id})">Pilih akun</button></div></div>`;
+  const active=(st==='pending'||st==='done'), pend=accs.filter(a=>!ckAccDone(p,key,a.id)), n=accs.length-pend.length;
+  return `<div class="ck-accs"><div class="ck-prog"><span>${active?`<b>${n}/${accs.length}</b> akun sudah check-in`:`<b>${accs.length}</b> akun join`}</span><div class="ck-bar"><i style="width:${active?n/accs.length*100:0}%"></i></div></div>
+    ${active&&pend.length?`<div class="ck-pend">Belum check-in: <b>${pend.slice(0,6).map(a=>escH(a.name)).join(', ')}${pend.length>6?' +'+(pend.length-6)+' lagi':''}</b></div>`:''}
+    <div class="ck-chips">${ckAccChips(p,key,active)}</div></div>`;
+}
+function ckRender(){
+  const list=document.getElementById('ck-list'); if(!list) return;
+  const key=ckKey(), all=projects.filter(p=>p.checkin), act=all.filter(p=>['pending','done'].includes(ckStatus(p,key)));
+  const nPend=act.filter(p=>ckStatus(p,key)==='pending').length, nDone=act.length-nPend;
+  const totAcc=act.reduce((n,p)=>n+ckAccs(p).length,0), pendAcc=act.reduce((n,p)=>n+ckAccPending(p,key).length,0);
+  const stat=(n,l,k,sub)=>`<div class="stat sc" style="--c:var(--k-${k})"><div class="stat-glow" style="background:var(--c);opacity:.2"></div><div class="stat-label">${l}</div><div class="stat-val">${n}</div><div class="stat-sub">${sub}</div></div>`;
+  document.getElementById('ck-stats').innerHTML=stat(act.length,'Check-in Aktif','purple',totAcc+' akun join dari '+all.length+' proyek')+stat(nDone,'Proyek Selesai','green','semua akunnya sudah check-in')+stat(nPend,'Proyek Belum','red',pendAcc?pendAcc+' akun belum check-in':(nPend?'perlu dikerjakan':'semua beres 🎉'))+stat(ckCountdown(),'Reset Berikutnya','cyan','pukul 07:00 WIB');
+  // toolbar
+  const bs=document.getElementById('ck-btn-sound'), bn=document.getElementById('ck-btn-notif'), iv=document.getElementById('ck-interval');
+  bs.textContent=ckSettings.sound?'🔊 Suara: Aktif':'🔇 Suara: Mati'; bs.className='btn btn-sm '+(ckSettings.sound?'btn-primary':'btn-ghost');
+  const perm='Notification' in window?Notification.permission:'unsupported', nOn=ckSettings.notif&&perm==='granted';
+  bn.textContent=perm==='denied'?'🔕 Notifikasi: Diblokir':perm==='unsupported'?'🔕 Notifikasi: Tidak didukung':perm==='default'?'🔔 Aktifkan Notifikasi':(nOn?'🔔 Notifikasi: Aktif':'🔕 Notifikasi: Mati');
+  bn.className='btn btn-sm '+(nOn?'btn-primary':'btn-ghost');
+  if(document.activeElement!==iv) iv.value=String(ckSettings.interval);
+  const sel=document.getElementById('ck-add-proj'), sv=sel.value, free=projects.filter(p=>!p.checkin);
+  if(document.activeElement!==sel){ sel.innerHTML='<option value="">Pilih proyek…</option>'+free.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(p=>`<option value="${p.id}">${escH(p.name)}</option>`).join(''); sel.value=free.some(p=>String(p.id)===sv)?sv:''; }
+  // panel ringkas: proyek & akun yang belum check-in hari ini
+  const pendP=act.filter(p=>ckStatus(p,key)==='pending');
+  let todo='';
+  if(act.length){
+    todo=pendP.length?`<div class="ck-todo"><div class="ck-todo-h">📋 Belum check-in hari ini <span>${pendP.length} proyek${pendAcc?' · '+pendAcc+' akun':''}</span></div>`+pendP.map(p=>{
+        const accs=ckAccs(p), pa=accs.filter(a=>!ckAccDone(p,key,a.id));
+        return `<div class="ck-todo-r"><div class="ck-todo-p"><span class="pt-link" onclick="openDetail(${p.id})">${escH(p.name)}</span><small>${accs.length?pa.length+'/'+accs.length+' akun belum':'belum ada akun'}</small></div>
+          <div class="ck-chips">${pa.map(a=>`<span class="ck-acc no"><button class="ck-tg" onclick="ckToggleAkun(${p.id},${a.id})" title="Tandai sudah check-in">○</button><span class="pt-link" onclick="ptOpenAkun(${a.id})">${escH(a.name)}</span></span>`).join('')}</div>
+          <button class="btn btn-primary btn-sm" onclick="ckToggleDone(${p.id})">${accs.length?'✔ Semua':'✔ Selesai'}</button></div>`; }).join('')+`</div>`
+      :`<div class="ck-todo ok"><div class="ck-todo-h">🎉 Semua akun sudah check-in hari ini <span>${totAcc} akun · ${act.length} proyek</span></div></div>`;
+  }
+  // kartu proyek
+  if(!all.length){ list.innerHTML=`<div class="akun-empty" style="grid-column:1/-1"><div class="empty-icon">✅</div><p>Belum ada proyek dengan check-in harian. Pilih proyek di atas lalu klik <b>+ Aktifkan Check-in</b>.</p></div>`; document.getElementById('ck-todo').innerHTML=''; return; }
+  document.getElementById('ck-todo').innerHTML=todo;
+  all.sort((a,b)=>CK_RANK[ckStatus(a,key)]-CK_RANK[ckStatus(b,key)]||a.name.localeCompare(b.name,'id'));
+  list.innerHTML=all.map(p=>{ const st=ckStatus(p,key), m=CK_META[st], col=m[1]?`var(--k-${m[1]})`:'var(--border3)', total=Object.keys(p.checkin.done||{}).length;
+    return `<div class="ck-card" style="--c:${col}">
+      <div class="pt-hdr">${projLogoHTML(p,40)}<div class="pt-hname" onclick="openDetail(${p.id})" title="Buka detail proyek"><div class="pt-name">${escH(p.name)}</div><div class="pt-meta"><span>${escH(p.chain||'')}</span>${ckChip(st,p)}</div></div></div>
+      <div class="ck-meta"><span>${ckPeriod(p)}</span><span>🔥 Streak <b>${ckStreak(p)}</b> hari</span><span>Total <b>${total}</b> check-in</span></div>
+      <div class="ck-dots">${ckDots(p)}</div>
+      ${ckAccBlock(p,st,key)}
+      <div class="ck-act">${ckActions(p,st)}</div>
+    </div>`; }).join('');
+}
+function renderProjCheckin(){
+  const el=document.getElementById('dp-checkin'); if(!el) return;
+  const p=projects.find(x=>x.id===activeDetailId); if(!p){ el.innerHTML=''; return; }
+  if(!p.checkin){ el.innerHTML=`<div style="color:var(--text3);font-size:13px;margin-bottom:8px">Belum ada check-in harian untuk proyek ini.</div><button class="btn btn-ghost btn-sm" onclick="openCheckinModal(${p.id})">+ Aktifkan Check-in Harian</button>`; return; }
+  const st=ckStatus(p), key=ckKey();
+  el.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">${ckChip(st,p)}<span style="font-size:12px;color:var(--text2)">${ckPeriod(p)}</span><span style="font-size:12px;color:var(--text2)">🔥 Streak <b>${ckStreak(p)}</b> hari</span></div>
+    <div class="ck-dots" style="margin-bottom:10px">${ckDots(p)}</div>${ckAccBlock(p,st,key)}<div class="ck-act" style="margin-top:10px">${ckActions(p,st)}</div>`;
+}
+// di detail akun: status check-in akun ini di setiap proyek yang diikutinya
+function renderAkunCheckin(){
+  const el=document.getElementById('adp-checkin'); if(!el) return;
+  const a=akunList.find(x=>x.id===activeAkunId); if(!a){ el.innerHTML=''; return; }
+  const key=ckKey(), list=projects.filter(p=>p.checkin&&(a.projectIds||[]).includes(p.id));
+  if(!list.length){ el.innerHTML='<div style="color:var(--text3);font-size:13px">Akun ini tidak ada di proyek yang memakai check-in harian.</div>'; return; }
+  list.sort((x,y)=>CK_RANK[ckStatus(x,key)]-CK_RANK[ckStatus(y,key)]||x.name.localeCompare(y.name,'id'));
+  el.innerHTML=list.map(p=>{ const st=ckStatus(p,key), active=st==='pending'||st==='done', ok=ckAccDone(p,key,a.id);
+    return `<div class="ck-arow">${projLogoHTML(p,26)}<span class="pt-link ck-arow-nm" onclick="closeAkunDetail();openDetail(${p.id})">${escH(p.name)}</span>${active?`<button class="ck-acc ${ok?'ok':'no'}" onclick="ckToggleAkun(${p.id},${a.id})"><span class="ck-tg">${ok?'✔':'○'}</span>${ok?'Sudah check-in':'Belum check-in'}</button>`:ckChip(st,p)}</div>`; }).join('');
+}
+// perbarui hitung mundur dan status secara berkala
+setTimeout(()=>ckTick(false),2500);
+setInterval(()=>ckTick(false),30000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') ckTick(false); });
+
 // ── POINT PROYEK ──
 // Data: points = [{id, projectId, akunId|null, type, amount, date, note, history:[{date,amount}]}]  (key 'w3_points')
 // akunId = id akun  -> point milik akun itu pada proyek tsb.   akunId = null -> total proyek (tanpa rincian akun)
@@ -3886,12 +4299,33 @@ function savePoints(){ localStorage.setItem('w3_points',JSON.stringify(points));
 const PT_SUGGEST=['XP','Points','Season 1 Points','Loyalty Points','Quest Points','Referral Points','Staking Points','Rank','Gems'];
 const PT_COLORS=['purple','cyan','green','blue','amber','red'];
 let ptView='proj';
-function ptSetView(v){ ptView=v; ptRender(); }
+let ptSortWant=null;
+function ptSetView(v){ ptView=v; ptSortWant=(v==='akun'?'group':'total'); ptRender(); }
 const ptNum=v=>{ const n=parseFloat(v); return isNaN(n)?null:n; };
 const ptKey=t=>encodeURIComponent(String(t).toLowerCase()).replace(/'/g,'%27');
 function ptTotal(list){ return list.reduce((n,x)=>n+(+x.amount||0),0); }
 function ptTypes(){ return [...new Set(points.map(x=>x.type).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id')); }
 function ptAkun(id){ return akunList.find(a=>a.id===id); }
+const ptGrpName=a=>((a&&a.group)||'').trim();
+// urutan akun: per grup (A–Z, "Tanpa Grup" di akhir), lalu nama
+function ptAkunCmp(a,b){ const ga=ptGrpName(a), gb=ptGrpName(b); if(ga!==gb){ if(!ga) return 1; if(!gb) return -1; return ga.localeCompare(gb,'id'); } return a.name.localeCompare(b.name,'id'); }
+function ptOpenAkun(id){ try{ closeDetail(); }catch(e){} openAkunDetail(id); }
+// opsi <select> akun, dikelompokkan per grup
+function ptAkunOptions(list){
+  const hasG=list.some(a=>ptGrpName(a)), m=new Map();
+  list.slice().sort(ptAkunCmp).forEach(a=>{ const g=ptGrpName(a)||'Tanpa Grup'; if(!m.has(g)) m.set(g,[]); m.get(g).push(a); });
+  return [...m].map(([g,arr])=>{ const o=arr.map(a=>`<option value="${a.id}">${escH(a.name)}</option>`).join(''); return hasG?`<optgroup label="📁 ${escH(g)}">${o}</optgroup>`:o; }).join('');
+}
+// daftar baris akun (berurutan per grup, nama bisa diklik)
+function ptAccList(accs){
+  const hasG=accs.some(r=>ptGrpName(ptAkun(r.akunId))); let last=null, out='';
+  accs.forEach(r=>{
+    const a=ptAkun(r.akunId), g=ptGrpName(a)||'Tanpa Grup';
+    if(hasG&&g!==last){ out+=`<div class="pt-gh">📁 ${escH(g)}</div>`; last=g; }
+    out+=`<div class="pt-acc">${ptAvatar(a)}<span class="pt-acc-nm pt-link" onclick="ptOpenAkun(${a.id})" title="Lihat detail akun">${escH(a.name)}</span><span class="pt-acc-amt" title="${ptHistTitle(r)}">${fmtNum(r.amount)}</span>${ptChip(r)}</div>`;
+  });
+  return out;
+}
 function ptDelta(x){ const h=x.history||[]; return h.length<2?null:(+h[h.length-1].amount)-(+h[h.length-2].amount); }
 function ptHistTitle(x){ return escH((x.history||[]).map(h=>fmtDate(h.date)+': '+fmtNum(h.amount)).join('\n')).replace(/\n/g,'&#10;'); }
 function ptChip(x){ const d=ptDelta(x); return (d===null||d===0)?'':`<span class="pt-delta ${d>0?'up':'down'}" title="${ptHistTitle(x)}">${d>0?'▲ +':'▼ '}${fmtNum(d)}</span>`; }
@@ -3908,7 +4342,7 @@ function ptGroups(pid,fa,ft){
     const g=m.get(k); if(x.akunId==null) g.general=x; else if(ptAkun(x.akunId)) g.accs.push(x);
   });
   return [...m.values()].filter(g=>g.general||g.accs.length).map(g=>{
-    g.accs.sort((a,b)=>(+b.amount||0)-(+a.amount||0));
+    g.accs.sort((x,y)=>ptAkunCmp(ptAkun(x.akunId),ptAkun(y.akunId)));
     g.total=g.accs.length?ptTotal(g.accs):(+g.general.amount||0);
     g.latest=[g.general,...g.accs].filter(Boolean).reduce((mx,x)=>(x.date||'')>mx?(x.date||''):mx,'');
     return g;
@@ -3921,9 +4355,13 @@ function ptFillFilters(){
   const pv=ps.value, av=as.value, tv=ts.value;
   const withPts=[...new Set(points.map(x=>x.projectId))].map(id=>projects.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'id'));
   ps.innerHTML='<option value="">Semua Proyek</option>'+withPts.map(p=>`<option value="${p.id}">${escH(p.name)}</option>`).join('');
-  as.innerHTML='<option value="">Semua Akun</option>'+akunList.slice().sort((a,b)=>a.name.localeCompare(b.name,'id')).map(a=>`<option value="${a.id}">${escH(a.name)}</option>`).join('');
+  as.innerHTML='<option value="">Semua Akun</option>'+ptAkunOptions(akunList);
   ts.innerHTML='<option value="">Semua Jenis Point</option>'+ptTypes().map(t=>`<option value="${escH(t)}">${escH(t)}</option>`).join('');
   ps.value=withPts.some(p=>String(p.id)===pv)?pv:''; as.value=akunList.some(a=>String(a.id)===av)?av:''; ts.value=ptTypes().includes(tv)?tv:'';
+  const ss=document.getElementById('pt-sort'), want=ptSortWant||ss.value; ptSortWant=null;
+  const opts=(ptView==='akun'?[['group','Urut: Grup akun']]:[]).concat([['total','Urut: Point terbanyak'],['name','Urut: Nama A–Z'],['recent','Urut: Terbaru diperbarui']]);
+  ss.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  ss.value=opts.some(o=>o[0]===want)?want:opts[0][0];
 }
 
 function ptRender(){
@@ -3967,7 +4405,7 @@ function ptByProject(q,fp,fa,ft,sort){
       const k=ptKey(g.type);
       const head=`<div class="pt-row"><span class="pt-type">${escH(g.type)}</span><span class="pt-amt">${fmtNum(g.total)}</span>${!g.accs.length&&g.general?ptChip(g.general):''}
         <button class="act-icon" onclick="openPointModal(${p.id},'${k}')">Edit</button><button class="del-icon" onclick="delPointGroup(${p.id},'${k}')" title="Hapus jenis point ini">✕</button></div>`;
-      const accRows=g.accs.map(r=>{const a=ptAkun(r.akunId);return `<div class="pt-acc">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}</span><span class="pt-acc-amt" title="${ptHistTitle(r)}">${fmtNum(r.amount)}</span>${ptChip(r)}</div>`;}).join('');
+      const accRows=ptAccList(g.accs);
       const rec=[g.general,...g.accs].filter(Boolean), note=(rec.find(r=>r.note)||{}).note||'';
       const sub=(g.latest?'Diperbarui '+fmtDate(g.latest):'')+(note?(g.latest?' · ':'')+escH(note):'');
       return `<div class="pt-grp">${head}${accRows}${sub?`<div class="pt-sub">${sub}</div>`:''}</div>`;
@@ -3996,10 +4434,13 @@ function ptByAkun(q,fp,fa,ft,sort){
     if(q){ const hit=a.name.toLowerCase().includes(q)||(a.group||'').toLowerCase().includes(q)||filt.some(x=>x.type.toLowerCase().includes(q))||showPids.some(id=>projects.find(p=>p.id===id).name.toLowerCase().includes(q)); if(!hit) return; }
     items.push({a,showPids,filt,total:ptTotal(filt),latest:filt.reduce((m,x)=>(x.date||'')>m?(x.date||''):m,'')});
   });
-  items.sort((x,y)=>sort==='name'?x.a.name.localeCompare(y.a.name,'id'):sort==='recent'?y.latest.localeCompare(x.latest):y.total-x.total);
+  items.sort((x,y)=>sort==='group'?ptAkunCmp(x.a,y.a):sort==='name'?x.a.name.localeCompare(y.a.name,'id'):sort==='recent'?y.latest.localeCompare(x.latest):y.total-x.total);
   if(!items.length) return `<div class="akun-empty" style="grid-column:1/-1"><div class="empty-icon">👤</div><p>Tidak ada akun yang cocok dengan filter.</p></div>`;
+  const hasG=items.some(it=>ptGrpName(it.a)); let lastG=null;
   return items.map(({a,showPids,filt,total})=>{
     const col=akunColor(a);
+    const gname=ptGrpName(a)||'Tanpa Grup'; let head='';
+    if(sort==='group'&&hasG&&gname!==lastG){ lastG=gname; head=`<div class="pt-sec">📁 ${escH(gname)} <span>${items.filter(it=>(ptGrpName(it.a)||'Tanpa Grup')===gname).length} akun</span></div>`; }
     const blocks=showPids.map(pid=>{
       const p=projects.find(x=>x.id===pid), mine=filt.filter(x=>x.projectId===pid).sort((x,y)=>(+y.amount||0)-(+x.amount||0));
       const rows=mine.length?mine.map(x=>`<div class="pt-row"><span class="pt-type">${escH(x.type)}</span><span class="pt-amt" title="${ptHistTitle(x)}">${fmtNum(x.amount)}</span>${ptChip(x)}
@@ -4008,9 +4449,9 @@ function ptByAkun(q,fp,fa,ft,sort){
         :`<div class="pt-none">Belum ada point <button class="act-icon" onclick="openPointModal(${pid},null,${a.id})">+ Catat</button></div>`;
       return `<div class="pt-proj"><div class="pt-proj-hd">${projLogoHTML(p,26)}<span class="pt-proj-nm" onclick="openDetail(${pid})">${escH(p.name)}</span><span class="pt-proj-tt">${mine.length?fmtNum(ptTotal(mine)):''}</span></div>${rows}</div>`;
     }).join('');
-    return `<div class="pt-card" style="--c:${col}">
+    return head+`<div class="pt-card" style="--c:${col}">
       <div class="pt-hdr"><div class="akun-avatar" style="background:${col}22;border:1px solid ${col}44;color:${col};width:42px;height:42px;border-radius:12px;font-size:20px">${akunAvatarInner(a)}</div>
-        <div class="pt-hname" onclick="openAkunDetail(${a.id});switchTab('akun')" title="Buka detail akun"><div class="pt-name">${escH(a.name)}</div><div class="pt-meta">${a.group?`<span>📁 ${escH(a.group)}</span>`:''}<span>${showPids.length} proyek diikuti</span></div></div>
+        <div class="pt-hname" onclick="ptOpenAkun(${a.id})" title="Buka detail akun"><div class="pt-name">${escH(a.name)}</div><div class="pt-meta">${a.group?`<span>📁 ${escH(a.group)}</span>`:''}<span>${showPids.length} proyek diikuti</span></div></div>
         <div class="pt-total"><span>TOTAL</span><b>${fmtNum(total)}</b></div></div>
       <div class="pt-rows">${blocks||`<div class="pt-none">Akun ini belum mengikuti proyek. Pilih proyek di <b>Edit Akun</b> atau di form proyek.</div>`}</div>
     </div>`;
@@ -4022,23 +4463,25 @@ let ptCtx={pid:null,key:null,mode:'total',rows:[]};
 function ptModeSet(m){ ptCtx.mode=m; ptModalPaint(); }
 function ptBuildRows(g,extra){
   const ids=[...new Set([...akunOfProject(ptCtx.pid).map(a=>a.id),...(g?g.accs.map(r=>r.akunId):[]),...(extra?[extra]:[])])].filter(id=>ptAkun(id));
-  ptCtx.rows=ids.map(id=>{ const r=g&&g.accs.find(x=>x.akunId===id); return {akunId:id,amount:r?r.amount:''}; });
+  ptCtx.rows=ids.map(id=>{ const r=g&&g.accs.find(x=>x.akunId===id); return {akunId:id,amount:r?r.amount:''}; }).sort((x,y)=>ptAkunCmp(ptAkun(x.akunId),ptAkun(y.akunId)));
 }
 function ptOnProjChange(){ ptCtx.pid=+document.getElementById('pt-proj').value; ptBuildRows(null,null); if(ptCtx.mode==='akun'&&!ptCtx.rows.length) ptCtx.mode='total'; ptModalPaint(); }
 function ptBulkApply(){ const v=document.getElementById('pt-bulk').value; if(v==='') return; ptCtx.rows.forEach(r=>r.amount=v); ptModalPaint(); }
-function ptAddAkunRow(sel){ const id=+sel.value; if(!id) return; if(!ptCtx.rows.some(r=>r.akunId===id)) ptCtx.rows.push({akunId:id,amount:''}); ptModalPaint(); }
+function ptAddAkunRow(sel){ const id=+sel.value; if(!id) return; if(!ptCtx.rows.some(r=>r.akunId===id)){ ptCtx.rows.push({akunId:id,amount:''}); ptCtx.rows.sort((x,y)=>ptAkunCmp(ptAkun(x.akunId),ptAkun(y.akunId))); } ptModalPaint(); }
 function ptModalPaint(){
   const m=ptCtx.mode;
   document.getElementById('pt-mode-akun').className='btn btn-sm '+(m==='akun'?'btn-primary':'btn-ghost');
   document.getElementById('pt-mode-total').className='btn btn-sm '+(m==='total'?'btn-primary':'btn-ghost');
   document.getElementById('pt-wrap-total').style.display=m==='total'?'':'none';
   document.getElementById('pt-wrap-akun').style.display=m==='akun'?'':'none';
+  const hasG=ptCtx.rows.some(r=>ptGrpName(ptAkun(r.akunId))); let lastG=null;
   document.getElementById('pt-akun-rows').innerHTML=ptCtx.rows.length?ptCtx.rows.map((r,i)=>{const a=ptAkun(r.akunId);const linked=(a.projectIds||[]).includes(ptCtx.pid);
-    return `<div class="pt-arow">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}${a.group?`<small> · ${escH(a.group)}</small>`:''}${linked?'':' <small class="pt-new">akan ditautkan ke proyek</small>'}</span>
+    const gn=ptGrpName(a)||'Tanpa Grup'; let gh=''; if(hasG&&gn!==lastG){ lastG=gn; gh=`<div class="pt-gh">📁 ${escH(gn)}</div>`; }
+    return gh+`<div class="pt-arow">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}${linked?'':' <small class="pt-new">akan ditautkan ke proyek</small>'}</span>
       <input type="number" min="0" step="any" value="${r.amount===''?'':escH(r.amount)}" placeholder="jumlah" oninput="ptCtx.rows[${i}].amount=this.value"></div>`;}).join('')
     :`<div class="pt-none" style="margin-bottom:8px">Belum ada akun yang mengikuti proyek ini. Tambahkan akun di bawah, atau pakai <b>Total Proyek</b>.</div>`;
   const rest=akunList.filter(a=>!ptCtx.rows.some(r=>r.akunId===a.id));
-  document.getElementById('pt-akun-add-wrap').innerHTML=rest.length?`<select onchange="ptAddAkunRow(this)" style="margin-top:8px"><option value="">➕ Tambah akun lain…</option>${rest.map(a=>`<option value="${a.id}">${escH(a.name)}</option>`).join('')}</select>`:'';
+  document.getElementById('pt-akun-add-wrap').innerHTML=rest.length?`<select onchange="ptAddAkunRow(this)" style="margin-top:8px"><option value="">➕ Tambah akun lain…</option>${ptAkunOptions(rest)}</select>`:'';
 }
 function openPointModal(pid,key,akunId){
   if(!projects.length){ toast('Tambah proyek dulu di menu Proyek','error'); return; }
@@ -4126,7 +4569,7 @@ function renderProjPoints(){
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1;min-width:90px;font-size:13px;font-weight:600;color:var(--text)">${escH(g.type)}</span>
         <span style="font-size:14px;font-weight:700;font-family:'DM Mono',monospace;color:var(--text)">${fmtNum(g.total)}</span>
         <button class="act-icon" onclick="openPointModal(${pid},'${ptKey(g.type)}')">Edit</button></div>
-      ${g.accs.map(r=>{const a=ptAkun(r.akunId);return `<div class="pt-acc" style="margin-top:6px">${ptAvatar(a)}<span class="pt-acc-nm">${escH(a.name)}</span><span class="pt-acc-amt">${fmtNum(r.amount)}</span>${ptChip(r)}</div>`;}).join('')}</div>`).join('')+add;
+      ${ptAccList(g.accs)}</div>`).join('')+add;
 }
 function exportPointCSV(){
   if(!points.length){ toast('Belum ada point untuk diexport','error'); return; }
@@ -4642,7 +5085,7 @@ function renderAkunDetail(){
         <span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">${p.chain}</span>
       </div>`).join('')
     : '<div style="color:var(--text3);font-size:13px">Belum ikut proyek apapun.</div>';
-  renderAkunResults();
+  renderAkunResults(); try{ renderAkunCheckin(); }catch(e){}
   document.getElementById('adp-notes').textContent = a.notes||'Belum ada catatan.';
 }
 
@@ -6080,6 +6523,7 @@ function renderAnalytics(){
     }
   });
   P.filter(p=>p.status==='Claim').forEach(p=>att.push({w:2,ic:'🎁',tx:`<b>${esc(p.name)}</b> siap di-claim`,tag:'Claim',c:'green'}));
+  try{ ckPendingList().forEach(p=>{ const ac=ckAccs(p), pn=ckAccPending(p).length; att.push({w:0,ic:'✅',tx:ac.length?`<b>${esc(p.name)}</b>: ${pn} dari ${ac.length} akun belum check-in`:`<b>${esc(p.name)}</b> belum check-in hari ini`,tag:'Check-in',c:'red'}); }); }catch(e){}
   A.forEach(a=>{ try{ const u=nextUnlockOf(a); if(u.ready>0) att.push({w:2,ic:'🔓',tx:`<b>${esc(a.name)}</b>: ${u.ready} termin vesting siap di-claim`,tag:'Vesting',c:'purple'}); }catch(e){} });
   let stale=0;
   P.filter(p=>p.status==='Active').forEach(p=>{

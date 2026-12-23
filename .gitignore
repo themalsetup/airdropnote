@@ -1,0 +1,19 @@
+# ===== Data pribadi — JANGAN diunggah ke GitHub =====
+w3tracker_data*.json
+w3tracker_backup*.json
+hasil_airdrop_*.csv
+rekap_proyek_*.csv
+*.csv
+
+# ===== Sistem operasi =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Editor =====
+.vscode/
+.idea/
+*.swp
+
+# ===== Lainnya =====
+*.log

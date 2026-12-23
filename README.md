@@ -61,6 +61,20 @@ Aplikasi web **satu file HTML** untuk memantau proyek airdrop Web3: progres task
 - Total hasil per akun, per proyek, dan di seluruh aplikasi
 - Export hasil airdrop ke CSV
 
+### 🏆 Point Proyek
+- Menu **Point** tersendiri untuk mencatat point dari proyek yang kamu ikuti
+- **Pilih proyek dari daftar proyek** yang sudah kamu input di menu Proyek
+- Tambahkan **jenis point** (misalnya XP, Season 1 Points, Loyalty Points, Rank, Gems; bisa mengetik jenis sendiri) beserta **jumlah point**
+- Dua cara mencatat: **Per Akun** (tiap akun punya jumlah point sendiri) atau **Total Proyek** (satu angka untuk seluruh proyek)
+- Mode **Per Akun**: daftar akun diambil dari data akun yang mengikuti proyek tersebut. Ada tombol *Terapkan ke semua* untuk mengisi jumlah yang sama, dan akun lain bisa ditambahkan dari data akun (otomatis ditautkan ke proyek)
+- Dua tampilan: **🏆 Per Proyek** (kartu proyek berisi rincian point tiap akun) dan **👤 Per Akun** (kartu akun berisi point dari setiap proyek yang diikutinya, lengkap dengan tombol *+ Catat* untuk proyek yang belum punya point)
+- Memperbarui jumlah point menyimpan **riwayatnya**, dan perubahan dari catatan sebelumnya tampil sebagai ▲ naik / ▼ turun
+- Kartu ringkasan: proyek ber-point, akun ber-point, jenis point, total point, dan proyek dengan point terbanyak
+- Cari, filter (proyek, akun, atau jenis point), urutkan (terbanyak, nama, terbaru), dan export ke CSV (termasuk kolom akun)
+- Daftar akun **berurutan per grup akun** (grup A–Z, lalu nama; akun tanpa grup di akhir), lengkap dengan judul grup. Di tampilan Per Akun ada opsi urut *Grup akun* sebagai bawaan
+- **Nama akun bisa diklik** (di kartu proyek, kartu akun, dan detail proyek) untuk membuka detail akun tanpa meninggalkan halaman Point
+- Point juga tampil di detail proyek; menghapus proyek atau akun ikut menghapus point terkait
+
 ### 🗓 Rekap Tahunan & Bulanan
 - Lihat daftar proyek **per tahun** atau **per bulan**
 - Dasar rekap bisa dipilih: **tanggal input** atau **deadline**
@@ -69,6 +83,20 @@ Aplikasi web **satu file HTML** untuk memantau proyek airdrop Web3: progres task
 
 ### 🔎 Explorer
 - Daftar block explorer berbagai jaringan dengan pencarian cepat
+
+### ✅ Check-in Harian
+- Aktifkan check-in harian untuk proyek mana pun (dari menu **Proyek → Check-in Harian**, atau dari detail proyek)
+- **Hari check-in berganti setiap pukul 07:00 WIB** (reset otomatis). Status "sudah check-in" dihitung per hari
+- Atur **masa check-in**: tanggal mulai dan tanggal berakhir (opsional; kosongkan agar berulang terus)
+- Selama belum ditandai selesai, muncul **banner pengingat + nada alarm + notifikasi browser**, berulang sesuai jeda yang dipilih (15 menit sampai 3 jam), dan **otomatis berhenti setelah masa check-in berakhir**
+- **Check-in per akun**: setiap akun yang join sebuah proyek punya status check-in sendiri. Kartu proyek menampilkan siapa yang **sudah (✔)** dan **belum (○)**, lengkap dengan bar progres (mis. `3/4 akun sudah check-in`), diurutkan per grup akun. Klik lingkaran untuk menandai satu akun, atau **✔ Semua** untuk semua akun sekaligus
+- Panel **📋 Belum check-in hari ini** di halaman Check-in Harian merangkum **proyek mana dan akun mana** yang belum, dengan tombol tandai langsung. Proyek dianggap selesai bila semua akunnya sudah check-in; akun baru yang join otomatis ikut dihitung
+- Banner pengingat, notifikasi, dan panel **Perlu Perhatian** dashboard menyebut jumlah dan nama akun yang belum check-in. Di **detail akun** ada bagian *Check-in Hari Ini* untuk semua proyek yang diikuti akun itu
+- Proyek yang belum punya akun tetap bisa dicentang per proyek
+- Bisa dihentikan manual kapan saja, dan diaktifkan lagi
+- Penghitung **streak**, total check-in, riwayat 14 hari terakhir, dan hitung mundur menuju reset berikutnya
+- Lencana jumlah proyek yang belum check-in di sidebar, judul tab (`(2) Web3 Airdrop Tracker`), dan panel **Perlu Perhatian** di dashboard
+- Tombol **✔ Selesai** langsung di banner, dan tombol **Buka Link** ke halaman proyek
 
 ### ⏰ Alarm Deadline
 - Pengingat proyek yang mendekati atau melewati deadline
@@ -147,7 +175,21 @@ w3tracker_backup*.json
 3. Pada **Akun Ikut Airdrop**, centang akun yang kamu pakai. Jumlah akun terisi otomatis.
 4. Upload logo jika perlu, lalu **Simpan**.
 
-### 4. Catat hasil airdrop & vesting
+### 4. Catat point proyek (opsional)
+1. Buka menu **Point → + Tambah Point**.
+2. Pilih proyek dan isi **jenis point**.
+3. Pilih **Per Akun** lalu isi jumlah point tiap akun (atau **Total Proyek** bila tidak dirinci per akun), kemudian **Simpan**.
+4. Untuk memperbarui, klik **Edit** pada jenis point tersebut. Riwayat dan selisihnya tersimpan otomatis.
+5. Lihat rekap per akun lewat tab **👤 Per Akun**.
+
+### 5. Aktifkan check-in harian (opsional)
+1. Buka **Proyek → Check-in Harian**, pilih proyek, lalu klik **+ Aktifkan Check-in**.
+2. Isi tanggal mulai dan (jika ada) tanggal berakhir, lalu **Simpan**.
+3. Klik **🔔 Aktifkan Notifikasi** dan izinkan saat browser meminta, lalu **▶ Tes Alarm** untuk memastikan suara berbunyi.
+4. Tandai check-in setiap hari per akun (klik lingkaran ○ di samping nama akun) atau **✔ Semua Akun Sudah** untuk semuanya. Hari berganti pukul 07:00 WIB.
+5. Agar daftar akun muncul, pilih akun yang join proyek tersebut di **Edit Proyek → Akun Ikut Airdrop** atau di **Edit Akun**.
+
+### 6. Catat hasil airdrop & vesting
 1. Buka detail akun, lalu bagian **💰 Hasil Airdrop**.
 2. Klik **+ Catat** pada proyek yang bersangkutan.
 3. Isi jumlah token dan harga. Jika token terkunci, isi bagian **Jadwal Vesting** (otomatis atau manual).
@@ -262,6 +304,8 @@ Ganti lewat **Pengaturan → Ganti Tema**. Pilihan tema disimpan di browser.
 
 **Chain / network:** Ethereum, Solana, Arbitrum, Optimism, Base, zkSync, Sui, Aptos, Cosmos, BNB Chain, Polygon, Starknet, Scroll, Linea, Monad, TON, Lainnya, ditambah **chain custom buatanmu sendiri**.
 
+**Jenis point:** bebas, kamu menentukan sendiri. Saran bawaan: `XP` · `Points` · `Season 1 Points` · `Loyalty Points` · `Quest Points` · `Referral Points` · `Staking Points` · `Rank` · `Gems`
+
 **Status hasil airdrop:** `Belum Claim` · `Vesting` · `Claimed` · `Sudah Dijual` · `Tidak Dapat`
 
 **Status termin vesting:** 🔒 Terkunci · 🔓 Siap Claim · ✅ Sudah Claim
@@ -300,6 +344,13 @@ Pastikan memakai versi terbaru dari file. Menu tampil sebagai kolom ikon di kiri
 
 **Jumlah akun di proyek tidak sesuai**
 Jumlah akun dihitung dari akun yang memilih proyek tersebut. Proyek lama yang diisi angka manual tetap memakai angka itu sampai kamu memilih akun di form proyek. Buka **Edit Proyek**, lalu centang akun yang ikut.
+
+**Alarm check-in tidak berbunyi / tidak muncul**
+- Aplikasi harus **terbuka di browser** (tab boleh di latar belakang). Pengingat tidak berjalan saat browser atau tab ditutup, karena aplikasi ini tidak punya server.
+- Browser baru mengizinkan suara setelah kamu **mengetuk atau mengklik halaman minimal sekali**. Pakai **▶ Tes Alarm** untuk memastikan.
+- Pastikan volume perangkat menyala dan tombol **🔊 Suara** di halaman Check-in Harian aktif.
+- Di **Chrome Android**, notifikasi sistem tidak didukung untuk halaman seperti ini. Pengingat tetap muncul sebagai banner di dalam aplikasi dan bersuara.
+- Sebagian HP menunda tab di latar belakang untuk menghemat baterai, sehingga pengingat bisa terlambat sampai tab dibuka lagi.
 
 **Auto-save minta izin lagi setiap dibuka**
 Perilaku normal Chrome. Klik **Hubungkan Ulang** sekali.
